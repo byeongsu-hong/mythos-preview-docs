@@ -1,0 +1,19 @@
+---
+title: "6.9 Long context: GraphWalks"
+description: "English canonical web edition for PDF pages 191-191"
+---
+
+# 6.9 Long context: GraphWalks
+
+> Canonical language: English
+> Source pages: PDF p.191
+
+GraphWalks is a multi-hop long-context benchmark.
+
+The context window is filled with a directed graph of hexadecimal-hash nodes, and the model must perform a breadth-first search (BFS) or identify parent nodes from a random starting node.
+
+Claude Mythos Preview scored 80.0% on BFS 256K-1M and 97.7% on parents 256k-1M, averaged over 5 trials25.
+
+As with prior Claude models, our scoring corrects an ambiguity in the published F1 metric (empty ground-truth sets score 1.0 on an empty prediction rather than 0) and clarifies the BFS prompt to request nodes at exactly depth N rather than up to depth N; see the Claude Opus 4.6 System Card for details.
+
+25 This result is not reproducible via the public API, as half the problems exceed its 1M token limit.

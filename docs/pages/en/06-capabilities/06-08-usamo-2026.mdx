@@ -1,0 +1,39 @@
+---
+title: "6.8 USAMO 2026"
+description: "English canonical web edition for PDF pages 190-190"
+---
+
+# 6.8 USAMO 2026
+
+> Canonical language: English
+> Source pages: PDF p.190
+
+The USA Mathematical Olympiad (USAMO) is a six-problem, two-day proof-based competition for high school students.
+
+It is the next step of the math olympiad track in the US after the AIME, which was a popular AI benchmark last year but is now saturated. The 2026 USAMO took place on March 21-22, 2026, after Claude Mythos Preview’s training data cutoff.
+
+Because USAMO solutions are proofs rather than short answers, grading can be challenging and subjective. We follow the MathArena grading methodology:
+
+- each proof is rewritten by a neutral model (Gemini 3.1 Pro)
+- a panel of 3 frontier models judges the proof under defined rubrics
+- the panel we used consisted of Gemini 3.1 Pro, Claude Opus 4.6, and Claude Mythos Preview
+- the final score is the minimum given by any judge
+
+Claude Mythos Preview achieved 97.6% score, averaging over 10 trials per problem using max effort and no tools.
+
+We calibrated our harness to MathArena’s published scores using Claude Opus 4.6: MathArena measured 47.0% while we measured 42.3% for Opus 4.6.
+
+24 Rein, D., et al. (2023). GPQA: A graduate-level Google-proof Q&A benchmark. arXiv:2311.12022. https://arxiv.org/abs/2311.12022
+
+*[Figure 6.8.A] USAMO 2026 scores. Claude Mythos Preview is much better at math proofs than Claude Opus 4.6.*
+
+<details>
+<summary>View original visual page (PDF p.191)</summary>
+
+![Original PDF visual from page 191](/figures/p191.jpg)
+
+</details>
+
+We note that two of our three judges were Anthropic models, which may be biased in Claude Mythos Preview’s favor.
+
+Counterbalancing that, Gemini 3.1 Pro agreed with the scores and found zero issues with 58/60 solutions.

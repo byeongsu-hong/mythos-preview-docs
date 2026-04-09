@@ -1,0 +1,10 @@
+node_modules/
+.venv/
+.cache/
+.DS_Store
+*.log
+.impeccable.md
+scripts/
+agentic_portfolio_os_spec_v0_1.md
+Claude Mythos Preview System Card.pdf
+docs/dist/

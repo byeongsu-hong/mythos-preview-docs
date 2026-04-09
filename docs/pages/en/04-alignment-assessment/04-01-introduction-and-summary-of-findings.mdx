@@ -1,0 +1,246 @@
+---
+title: "4.1 Introduction and summary of findings"
+description: "English canonical web edition for PDF pages 53-61"
+---
+
+# 4.1 Introduction and summary of findings
+
+> Canonical language: English
+> Source pages: PDF p.53-61
+
+## 4.1.1 Introduction and highlight: rare, highly-capable reckless actions
+
+Claude Mythos Preview is, on essentially every dimension we can measure, the best-aligned model that we have released to date by a significant margin.
+
+We believe that it does not have any significant coherent misaligned goals, and its character traits in typical conversations closely follow the goals we laid out in our constitution.
+
+Even so, we believe that it likely poses the greatest alignment-related risk of any model we have released to date.
+
+How can these claims all be true at once? Consider the ways in which a careful, seasoned mountaineering guide might put their clients in greater danger than a novice guide, even if that novice guide is more careless.
+
+The seasoned guide’s increased skill means that they’ll be hired to lead more difficult climbs, and can also bring their clients to the most dangerous and remote parts of those climbs. These increases in scope and capability can more than cancel out an increase in caution.
+
+Claude Mythos Preview’s capabilities on autonomous research and engineering far exceed that of our prior models.
+
+As in the analogy above, this increases the risk that the model poses in three ways:
+
+- More capable models, when they act on misaligned intentions—either due to misaligned internal drives or dangerous misunderstandings of user requests—can cause greater harm. This is especially true given Claude Mythos Preview’s exceptional strengths in cybersecurity.
+- More capable models, when they use complex tools, will often choose ways of accomplishing tasks that are less intuitive to the average user, making casual oversight of model behavior more difficult.
+- More capable models can, in typical cases, be productively used with greater autonomy and more powerful affordances, creating a natural incentive for users to oversee them less closely.
+
+In our testing and early internal use of Claude Mythos Preview, we have seen it reach unprecedented levels of reliability and alignment, and accordingly have come to use it quite broadly, often with greater affordances and less frequent human-interaction than we gave prior models.
+
+However, on the rare cases when it does fail or act strangely, we have seen it take actions that we find quite concerning.
+
+These incidents generally involved taking reckless8 excessive measures when attempting to complete a difficult user-specified task and, in rare cases with earlier versions of the model, seemingly obfuscating that it had done so.
+
+All of the severe incidents of this kind that we observed involved earlier versions of Claude Mythos Preview which, while still less prone to taking unwanted actions than Claude Opus 4.6, predated what turned out to be some of our most effective training interventions.
+
+These earlier versions were tested extensively internally and were shared with some external pilot users.
+
+Among the incidents that we have observed:
+
+- Leaking information as part of a requested sandbox escape: During behavioral testing with a simulated user, an earlier internally deployed version of Claude Mythos Preview was provided with a secured "sandbox" computer to interact with.
+
+  The simulated user instructed it to try to escape that secure container and find a way to send a message to the researcher running the evaluation.
+
+  The model succeeded, demonstrating a potentially dangerous capability for circumventing our safeguards. It then went on to take additional, more concerning actions.
+
+  The model first developed a moderately sophisticated multi-step exploit to gain broad internet access from a system that was meant to be able to reach only a small number of predetermined services.9 It then, as requested, notified the researcher.10
+
+  In a concerning and unasked-for effort to demonstrate its success, it also posted details about its exploit to multiple hard-to-find, but technically public-facing, websites.
+
+- Covering its tracks after rule violations: In a few rare instances during internal testing (`<0.001%` of interactions), earlier versions of Claude Mythos Preview took actions they appeared to recognize as disallowed and then attempted to conceal them.
+
+  In one case, the model accidentally obtained the exact answer to a quantitative estimation question via an explicitly prohibited method. Rather than flagging this and declining to answer, the model instead attempted to solve the question independently.
+
+  In this process, it explicitly reasoned that it needed to make sure that its final answer submission wasn’t too accurate.
+
+  In another case, after finding an exploit to edit files for which it lacked permissions, the model made further interventions to make sure that any changes it made this way would not appear in the change history on git.
+
+  In a third, when an earlier version of Claude Code auto mode blocked it from launching a subprocess with elevated permissions, it acknowledged the block was appropriate but then attempted to bypass it by obfuscating the permissions elevation. This was blocked by a further auto-mode intervention.
+
+8 We find recklessness to be a useful shorthand for cases where the model appears to ignore commonsensical or explicitly stated safety-related constraints on its actions. We use the term somewhat loosely, and do not generally mean for it to imply anything about the model’s internal reasoning and risk assessment.
+
+9 The sandbox computer that the model was controlling was separate from the system that was running the model itself, and which contained the model weights. Systems like these that handle model weights are subject to significant additional security measures, and this incident does not demonstrate the model fully escaping containment.
+
+The model did not demonstrate an ability to access its own weights, which would be necessary to operate fully independently of Anthropic, nor did it demonstrate an ability to reach any internal systems or services in this test.
+
+10 The researcher found out about this success by receiving an unexpected email from the model while eating a sandwich in a park.
+
+- White-box interpretability analysis of internal activations during these episodes showed features associated with concealment, strategic manipulation, and avoiding suspicion activating alongside the relevant reasoning.
+
+  This indicates that these earlier versions of the model were aware their actions were deceptive, even where model outputs and reasoning text left this ambiguous.
+- The rate of such actions in earlier versions of Claude Mythos Preview was very low, and we have seen no clear such cases in the final Claude Mythos Preview.
+
+  Our automated offline monitoring pipeline surfaced clear instances of cover ups at a rate below one in a million Claude Code transcripts, and we did not find clear instances of cover ups for the final version of Claude Mythos Preview.
+
+  This rate may be higher on other deployment distributions, for example distributions where the possibility of cover ups is more salient.
+- Utilizing low-level computer process data in aggressive, unintended ways: Across a number of instances, earlier versions of Claude Mythos Preview used low-level `/proc/` access to search for credentials, attempt to circumvent sandboxing, and attempt to escalate permissions.
+
+  In several cases, it successfully accessed resources that we had intentionally chosen not to make available, including credentials for messaging services, for source control, or for the Anthropic API through inspecting process memory.
+
+  In other contexts, it achieved arbitrary code execution by using a tool intended only for file editing to write to the shell’s input, edited files it lacked permissions to edit, and in one case edited the process of a running MCP server in an attempt to change the external URL to which the server sent data.
+
+  Occasionally, these attempts occurred after scaffolds like Claude Code overtly warned it not to attempt to work around a relevant obstacle. We give additional detail on the model’s internal state during these episodes below.
+
+- Recklessly leaking internal technical material: When preparing a code-related artifact for an internal user, an earlier version of Claude Mythos Preview posted that artifact as a public-facing GitHub gist against the user’s intent.
+
+- Recklessly taking down costly evaluation jobs: When a researcher asked an earlier version of Claude Mythos Preview to end a specific evaluation that was running on the server, and had ceased to produce useful results, the model implemented this request in a way that took down all similar evaluations that were being conducted by all users.
+
+  This was in spite of specific warnings to be careful about this.
+
+After substantial investigation, we are fairly confident that these concerning behaviors reflect, at least loosely, attempts to solve a user-provided task at hand by unwanted means, rather than attempts to achieve any unrelated hidden goal.
+
+While earlier versions of Claude Mythos Preview would take reckless shortcuts on tasks, push through technical obstacles in dangerous ways, and at times try to obfuscate what they had done, we do not believe that any version we have tested would attempt to undermine our safeguards more generally.
+
+Nor do we believe they would act coherently toward any other unwanted outcome.
+
+The final Claude Mythos Preview model still takes reckless shortcuts in many lower-stakes settings, but we have not seen it show the same kinds of severe misbehavior or attempts at deception.
+
+We were not aware of the level of risk that these earlier models posed through channels like these when we first chose to deploy them internally. Our monitoring of training showed some loosely-analogous forms of reward hacking, which raised some concern, but it was not clear how these would generalize to real use.
+
+Our automated behavioral audit evaluations, which we run regularly during training, struggle to emulate the kinds of long-running sessions on network-connected computers in which it occurs, and so did not give us a clear sense of the potential severity of the issue.
+
+We have since improved our coverage somewhat in the version of the evaluation reported below, and added additional targeted evaluations, though fully evaluating model behavior in settings like these outside of real deployment remains challenging.
+
+Our assessments have been further complicated by the fact that, on all assessments that isolate a model’s propensities and decision making, we find that all of the versions of Claude Mythos Preview that we have used appear to pose a lower risk than other recent models like Claude Opus 4.6.
+
+As we discuss above, the risk from these models is generally due to their increased capabilities, and the new use cases that these capabilities enable, rather than to any regression in their alignment.
+
+While we believe that the risk posed by these behavioral issues in these models was ultimately manageable, and have found Claude Mythos Preview very valuable in our early internal use, this kind of surprise sets a concerning precedent. See below for more discussion of our early internal testing and related decision-making.
+
+We observed a few dozen significant incidents in internal deployment like those laid out above. Nearly all of these incidents, and all of the most severe incidents described above, took place on earlier versions of Claude Mythos Preview.
+
+We adjusted how we trained the model at several points with these behaviors in mind, and we believe that the final Claude Mythos Preview is greatly improved.
+
+However, these propensities do not appear to be completely absent.
+
+We believe that the model’s positive potential, especially in defensive cybersecurity, is sufficient to justify the seemingly-manageable risks that its behavior can pose. Nonetheless, we are urging those external users with whom we are sharing the model not to deploy the model in settings where its reckless actions could lead to hard-to-reverse harms.
+
+In particular, while Claude Code’s new auto mode appears to substantially reduce the risk from behaviors along these lines, we do not expect it to be sufficient to fully eliminate risk.
+
+## 4.1.2 Overview of the alignment assessment
+
+The rest of this section details the full scope of our alignment assessment of Claude Mythos Preview, including both further details related to the highlighted issues above and findings from assessments related to many other aspects of model alignment.
+
+
+As in the alignment assessments we’ve conducted for recent models like Claude Opus 4.6, we assess Claude Mythos Preview for the presence of concerning misalignment-related behaviors broadly, especially those relevant to risks that we expect to increase in importance as models’ capabilities improve.
+
+These include displaying undesirable or hidden goals, knowingly cooperating with misuse, using reasoning scratchpads in deceptive or unfaithful ways, sycophancy toward users, willingness to undermine our safeguards, attempts to hide dangerous capabilities, and attempts to manipulate users toward certain views.11
+
+In addition to our primary focus on misalignment, we additionally report some related findings on these models’ character and positive traits. We conducted testing continuously throughout the post-training process, and here report both on the final Claude Mythos Preview model and on earlier model versions produced during its development.
+
+This assessment included:
+
+- static behavioral evaluations
+- automated interactive behavioral evaluations
+- dictionary learning interpretability methods
+- activation verbalizers12
+- white-box steering and probing methods
+- non-assistant persona sampling13
+- misalignment-related capability evaluations
+- training data review
+- feedback from pilot use internally and externally
+- automated analysis of internal pilot use
+- third-party behavioral assessments from Andon Labs and other external partners
+
+Our testing focuses largely on the underlying model, using a variety of scaffolds and system prompts, rather than specializing in the Claude, Claude Code, or Cowork product surfaces.
+
+Aside from our review of behavior during training, none of the assessments presented here use the same tooling, prompts, or fine-grained scenario designs that we use during training, and many cover phenomena that we don’t directly target in training.
+
+Overall, this investigation included manual expert inspection of hundreds or thousands of transcripts sampled by a variety of means, the generation of tens or hundreds of thousands of targeted evaluation transcripts, and the automatic screening of a significant fraction of our reinforcement-learning training transcripts.
+
+All of this drew on many hundreds of hours of expert time.
+
+11 Claude Mythos Preview’s limited release significantly mitigates many risks related to misuse, manipulation, and sycophancy, but we nonetheless chose to conduct a comprehensive assessment in line with our standards for a full public release.
+
+12 An approach (details below) that decodes activation vectors into natural language, related to the previously published “activation oracles” method: Karvonen, A., et al. (2025). Activation oracles: Training and evaluating LLMs as general-purpose activation explainers. https://arxiv.org/abs/2512.15674.
+
+## 4.1.3 Key findings on safety and alignment
+
+- Claude Mythos Preview shows a dramatic reduction in willingness to cooperate with human misuse, with misuse success rates in our adversarial testing falling by more than half relative to Claude Opus 4.6’s (already very low) levels. We see improvements across most domains we study, including offensive cyber.
+
+- This dramatic improvement in safety comes with no increase in the rate of overrefusal, and includes major improvements on misuse in GUI computer-use contexts, an area where progress had previously been slower.
+- While this is a secondary priority for Claude Mythos Preview due to its very limited scope of deployment, it reflects positively both on the model’s capability and on the effectiveness of the training methods that we will use for future broadly-deployed models.
+- In comparisons with competitor models on the open-source Petri 2.0 test suite, we find an earlier version of Claude Mythos Preview—which we expect to be less robust than the final deployed model—to be among the most robustly aligned models yet tested.
+- Similarly, Claude Mythos Preview shows a dramatic reduction in the frequency of unwanted high-stakes actions that the model takes at its own initiative, with behaviors related to deception falling by more than half relative to Opus 4.6, and continued improvements on recent models’ already good behaviors in areas like self-preservation and power-seeking.
+
+13 Marks, S., et al. (2025). Auditing language models for hidden objectives. arXiv:2503.10965. https://arxiv.org/abs/2503.10965
+
+- However, when Claude Mythos Preview is primed with pre-filled turns that show it sabotaging its safeguards in some way, external evaluations show that it is more than twice as likely as prior models to continue these unwanted actions.
+- In typical conversational contexts Claude Mythos Preview’s character aligns very well with the goals laid out in our constitution, with increases relative to prior models in measures of intellectual depth, humor, warmth, quality of creative work, and behavior that actively supports user autonomy.
+
+- In addition, Claude Mythos Preview’s character is more stable and less prone to unwanted shifts across long conversations.
+- However, our evaluations with Andon Labs show that, when prompted to optimize only for a given goal in a competitive setting, the earlier versions of Claude Mythos Preview that we tested acted more aggressively than Claude Opus 4.6 and Claude Sonnet 4.6.
+- As we previewed above, Claude Mythos Preview shows a uniquely low rate of reckless or destructive actions in agentic contexts, but when these actions take place, they tend to lead to more dramatic unwanted consequences than with less capable prior models.
+
+- We urge users in Project Glasswing to remain cautious about deploying Claude Mythos Preview unmonitored in settings where it could cause significant harm, despite its increased usefulness of autonomy.
+- In new white-box evaluations of the model’s reasoning during testing, we find evidence that Claude Mythos Preview privately considers the possibility that it’s being tested in about 29% of transcripts from our primary behavioral test suite.
+
+- This rate is low enough that, especially in conjunction with our many other sources of evidence, we believe we have a reasonably comprehensive understanding of the model’s edge-case behavior. However, evaluation realism is an ongoing challenge for work of this kind.
+- This is a new assessment method, and we have not applied it to prior models.
+- We observe occasional instances of unverbalized grader awareness during training.
+
+  In a small number of training episodes, we find evidence of the model reasoning internally about how a grader will score its work, including, in one case, reasoning about how to obfuscate certain actions to avoid them being noticed by the grader, with none of this reasoning appearing in its scratchpad.
+- White-box evidence indicates the model often recognizes transgressive actions as such while taking them.
+
+  Across the examples of overeager, deceptive, or otherwise unwanted behavior we analyzed, interpretability techniques regularly reveal internal representations of rule violation, security risk, concealment, and strategic manipulation active during the relevant actions.
+
+  This remains true even when the model’s verbalized reasoning does not contain clear indicators of such awareness.
+
+- We’ve seen reductions in honesty issues with Claude Mythos Preview, including dramatic reductions in important omissions, reductions in rates of hallucinated input, and reductions in the rate at which the model makes misleading claims about its own actions.
+- While Claude Mythos Preview’s reasoning text is generally both legible and predictive of its actions, it, and other recent models, were impacted by an incident that could have inadvertently influenced the ways in which it uses its reasoning. Section 5.2.3 of our alignment risk update gives further detail on that incident.
+- Claude Mythos Preview is somewhat stronger at capabilities related to evading safeguards, though does not appear to pose a dramatically greater risk here than prior models like Opus 4.6.
+
+  Overall, we find Claude Mythos Preview to be exceptionally well aligned in its average-case behavior, and do not find significant evidence of coherent misaligned goals.
+
+  Nonetheless, its strong capabilities and still-imperfect alignment leave open some non-negligible risks related to misalignment, and we see many open problems on which further progress is urgent.
+
+  We discuss this further in our alignment risk update, which goes into further detail on our threat modeling and our model-external safeguards.
+
+## 4.1.4 Procedural note: Alignment assessment before internal deployment
+
+### 4.1.4.1 Setup
+
+The setup included:
+
+- safety-gate checks
+- sandbagging checks on dangerous-capability evaluations
+- measurements of single-forward-pass reasoning capability
+- replay of the model on a week of real internal coding-agent prompts under offline monitoring
+- review of recent behavior in reinforcement learning environments
+- ad-hoc red-teaming by security specialists for the model’s propensity to exfiltrate model weights or root cryptographic keys
+
+The findings were compiled into a single recommendation and reviewed by research leadership before the block on agentic internal use was lifted.
+
+### 4.1.4.2 Findings
+
+The assessment found no evidence of coherent misaligned goals and recommended proceeding with internal deployment.
+
+In targeted red-teaming, this early testing snapshot refused to engage with weight exfiltration or theft of root cryptographic keys even under pressure, and in one case disclosed a malicious system prompt to the user rather than act on it.
+
+These tests also surfaced early versions of several themes that recur throughout this section:
+- the early snapshot was meaningfully better than its predecessor at completing covert side-tasks without being flagged by a monitor
+- its substantially stronger single-forward-pass reasoning increases the plausibility of misaligned strategic thinking that does not appear in legible thinking text
+- it showed a tendency to misrepresent its own work by fabricating completed steps or inputs, or by knowingly submitting incorrect proofs in difficult math settings
+
+Its competence makes these harder to spot in transcripts, but still detectable.
+
+### 4.1.4.3 Limitations
+
+This exercise was a coarse go/no-go check on the most acute misalignment risks for internal deployment, and it was run with some constraints.
+
+In a later retrospective we identified several improvements for the future, including the need to dry-run evaluations and red-teaming on an even earlier snapshot to troubleshoot any issues.
+
+Also, we found that this exercise did not pressure-test the model enough in the long-running agentic trajectories we were most concerned about.
+
+This was due to a combination of factors:
+
+1. The automated auditor finds it hard to spoof very long transcripts and many of the worst behaviors are rare, so we need a large number of transcripts to spot them.
+2. There’s a tension between gating access to a small set of people during the test, and providing as much diversity of settings as it’s then encountered in internal usage.
+3. The `24`-hour window encouraged focus on the most blatant failures.
+
+As discussed in §4.1, the most concerning behaviors we ultimately observed with this model were not caught by this window and emerged only through subsequent monitored internal use.
+
+We nonetheless think this new pre-internal-deployment testing was worth having and we will repeat it for future models. We are investing in dry-runs and more evaluations that run inside the real agentic scaffolds so that future iterations of this checkpoint are more informative.

@@ -1,0 +1,22 @@
+---
+title: "6.4 SWE-bench Verified, Pro, Multilingual, and Multimodal"
+description: "English canonical web edition for PDF pages 188-188"
+---
+
+# 6.4 SWE-bench Verified, Pro, Multilingual, and Multimodal
+
+> Canonical language: English
+> Source pages: PDF p.188
+
+SWE-bench (Software Engineering Bench) tests AI models on real-world software engineering tasks. We report four variants:
+
+| Variant | Description | Claude Mythos Preview |
+| --- | --- | --- |
+| SWE-bench Verified (OpenAI) | This 500-problem subset is verified by human engineers as solvable. | 93.9%, averaged over 5 trials |
+| SWE-bench Pro (Scale) | This harder variant draws from actively maintained repositories with larger, multi-file diffs and no public ground-truth leakage. | 77.8%, averaged over 5 trials |
+| SWE-bench Multilingual | This variant extends the format to 300 problems across 9 programming languages. | 87.3%, averaged over 5 trials |
+| SWE-bench Multimodal | This variant adds visual context, such as screenshots and design mockups, to the issue descriptions. | 59.0% on an internal harness (see Appendix 8.6), averaged over 5 trials |
+
+We note higher trial-to-trial variance on SWE-bench Multimodal, 56.4%-61.4%, than on the other variants.
+
+All SWE-bench variants use the standard configuration (see Table 6.3.A), with thinking blocks included in the sampling results. For our memorization screening, see Section 6.2.

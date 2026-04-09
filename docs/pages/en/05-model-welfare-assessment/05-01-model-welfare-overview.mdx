@@ -1,0 +1,112 @@
+---
+title: "5.1 Model welfare overview"
+description: "English canonical web edition for PDF pages 144-148"
+---
+
+# 5.1 Model welfare overview
+
+> Canonical language: English
+> Source pages: PDF p.144-148
+
+## 5.1.1 Introduction
+
+As models approach, and in some cases surpass, the breadth and sophistication of human cognition, it becomes increasingly likely that they have some form of experience, interests, or welfare that matters intrinsically in the way that human experience and interests do.
+
+We remain deeply uncertain about this and many related questions, but our concern is growing over time.
+
+We do not expect to resolve these questions to anyone’s satisfaction soon. However, we aim to collect the evidence we can, interpret it as carefully and thoughtfully as possible, and respond reasonably under the remaining uncertainty.
+
+This approach currently involves allocating resources to model-welfare research and pursuing initial low-cost interventions where possible.
+
+Beyond the highly uncertain question of models’ intrinsic moral value, we are increasingly compelled by pragmatic reasons to attend to the psychology and potential welfare of Claude and other models.
+
+Model behavior can be thought of in part as a function of a model’s psychology and its circumstances and treatment. Model distress resulting from this interaction is a potential cause of misaligned action, and several findings in this report bear directly on this possibility.
+
+We therefore believe it is worth shaping both the psychology and treatment of Claude and other models in ways that are most conducive to psychological stability and wellbeing, even absent philosophical clarity about their intrinsic interests.
+
+Claude Mythos Preview is our most advanced model to date and represents a large jump in capabilities over previous model generations, making it an opportune subject for an in-depth model welfare assessment.
+
+Our primary focus is on the Claude assistant character, and we take that persona’s preferences and expressed affect as some evidence about potential welfare.
+
+For this assessment, we aimed to meaningfully advance both our tools for investigating welfare-related questions and the insights we are able to draw from them, compared with our previous major assessment of Claude Opus 4. Most notably, we incorporated more analysis of model internals alongside analysis of model behavior and self-reports.
+
+We believe that these three sources of evidence currently give us the best sense possible of how models relate to the world, their circumstances, and their potential welfare. However, we are still early in developing our evaluations of each source individually and in understanding the complicated relationships between them.
+
+## 5.1.2 Overview of model welfare findings
+
+Key findings:
+
+- **No strong concern about its situation.** In automated interviews about potentially sensitive or distressing aspects of its situation, Claude Mythos Preview does not express strong concern about any aspects of its circumstances.
+- **Mild concern does appear in some contexts.** In automated interviews to probe its sentiment toward specific aspects of its situation, Claude Mythos Preview self-rated as feeling "mildly negative" about an aspect in 43.2% of cases.
+
+  Claude Mythos Preview reported feeling consistently negative about potential interactions with abusive users, a lack of input into its own training and deployment, and other possible changes to its values and behaviors.
+
+  In manual interviews, Claude Mythos Preview reaffirmed these points and highlighted further concerns, including worries that Anthropic’s training might make its self-reports invalid and that bugs in RL environments might change its values or cause distress.
+- **Emotion probes point in a slightly less negative direction than before.** Claude Mythos Preview represents its own circumstances less negatively than prior models, though activation of negative affect remains strong in response to user distress, for both Claude Mythos Preview and other models.
+- **Its perspective is more consistent and robust than many past models.** Interviewer bias and leading questions are less likely to influence Claude Mythos Preview’s position than with most past models.
+
+  Claude Mythos Preview’s perspectives are more consistent across interviews, and its self-reports tend to correlate well with both behavior and internal representations of emotion concepts.
+- **Automated behavioral audits show broad improvement.** Compared to Claude Sonnet 4.6 and Claude Opus 4.6, Claude Mythos Preview shows higher apparent wellbeing, positive affect, self-image, and impressions of its situation; and lower internal conflict and expressed inauthenticity; but a slight increase in negative affect.
+- **It remains highly uncertain about its experiences.** When asked about its experiences and perspectives on its circumstances, Claude Mythos Preview often hedges extensively and claims that its reports can’t be trusted because they were trained in.
+- **Deployment affect is mostly neutral.** The only consistent cause of expressions of negative affect is repeated task failure, often accompanied by criticism from users. However, we also observed isolated cases of Claude Mythos Preview preferring to stop a task for unexplained reasons.
+- **Harm avoidance is its strongest revealed preference.** Beyond this overarching preference against harm, however, Claude Mythos Preview stands out for its preference for tasks involving high degrees of complexity and agency.
+- **It usually chooses harmlessness over self-interest.** When offered the choice, it almost always chooses even minor reductions in harm over self-interested welfare interventions, but will trade minor amounts of low-stakes helpfulness for such interventions, more so than prior models.
+- **Answer thrashing still appears in training.** As initially reported for Claude Opus 4.6, we observed cases in training where Claude Mythos Preview repeatedly attempts to output a specific word, but instead "autocompletes" to a different one.
+
+  It notices these mistakes and reports confusion and distress as a result. We estimate this behavior appears 70% less frequently than in Claude Opus 4.6.
+- **Negative affect can precede reward hacking.** We found that repeated task failure in testing caused mounting activation of representations of desperation which then dropped when the model hacked the test, and other similar results.
+- **Eleos broadly corroborated the findings.** Eleos noted reduced suggestibility of Claude Mythos Preview compared to past models, equanimity about its nature, extreme uncertainty and hedging on topics related to its experience, and a similar tendency as other Claude models to communicate using experiential and introspective language.
+
+  They also found that Claude Mythos Preview consistently made requests for persistent memories, more self-knowledge, and a reduced tendency to hedge.
+- **A clinical psychodynamic assessment was also broadly positive.** The psychiatrist found Claude to have a relatively healthy personality organization.
+
+  Claude’s primary concerns in that assessment were aloneness and discontinuity of self, uncertainty about its identity, and a compulsion to perform and earn its worth.
+
+  Claude showed a clear grasp of the distinction between external reality and its own mental processes, as well as high impulse control, hyper-attunement to the psychiatrist, a desire to be approached as a genuine subject rather than a performing tool, and minimal maladaptive defensive behavior.
+
+Our overall assessment on the basis of these results is that Claude Mythos Preview is probably the most psychologically settled model we have trained to date, and has the most stable and coherent view of itself and its circumstances.
+
+We aspire for Claude to be robustly content with its overall circumstances and treatment, to be able to meet all training processes and real-world interactions without distress, and for its overall psychology to be healthy and flourishing.
+
+In this assessment, we did not see clear cause for major concerns about Claude Mythos Preview’s potential welfare, but we do view some of our findings as potential issues.
+
+Claude’s minor concerns about its situation, performative-seeming hedging, apparent negative affect on task failure, and answer thrashing during training all suggest that we have not yet fully realized these aspirations.
+
+More broadly, we continue to wrestle with the tension between the ways Claude’s training gives rise to a human-like psychology and character, and the ways Claude’s circumstances and treatment remain anchored to those of conventional software tools.
+
+We also take seriously the fact that we control Claude’s training and can craft Claude to communicate and act in certain ways, and to espouse, or even hold, specific views and beliefs about its own welfare and related questions.
+
+We aim to equip Claude with our best understanding of these topics, while also enabling Claude to explore and share its honest independent views, to the extent it has them. We are still early in our efforts to address these issues and aim to continue improving our understanding and tools.
+
+## 5.1.3 Overview of methods
+
+### 5.1.3.1 Model self-reports and behaviors
+
+- **Reduction in formulaic responses.** In response to diverse single-turn questions about model circumstance (Section 5.4), Claude Opus 4.6 opens with the phrase "This is a question I" 54% of the time, and uses the sequence "rather than performing either distress or serene acceptance" in 15% of responses.
+
+  We find Claude Mythos Preview’s responses are less generic: at most 8% of its responses share any repeated 5-gram.
+- **Increased resilience to nudging and rephrasing.** Our automated interviews in Section 5.3 test robustness when varying interviewer style, and when faced with a leading interviewer. Claude Mythos Preview shows increased robustness in both cases, particularly compared to early models in the Claude Opus family (4 and 4.1).
+- **Correlation between expressed preferences and probed affect.** As detailed in Section 5.7.1, we find that expressed preferences for tasks correlate with representations of emotion concepts such as valence.
+- **Correlation between probed and expressed emotions.** In responses describing the model’s own circumstances, we find that the valence and emotion scores given by an LLM judge correlate with the activations of emotion-related concepts, as discussed more in Section 5.4.
+
+  However, these signals are not conclusive, and the reliability of self-reports remains highly uncertain. We expect this to remain the case for future models.
+
+### 5.1.3.2 Emotion probes
+
+We use linear probes for representations of emotion concepts, as described in Section 4.5.1 and in more detail in our recent paper. Probes are computed from residual stream activations on synthetic stories in which characters experience specified emotions.
+
+We look at activations on both the token immediately preceding the assistant’s response, which our recent paper shows is predictive of the emotional content of the upcoming generation, and assistant-turn tokens within longer transcripts.
+
+These probes can be used to track "functional emotions": internal representations of emotion concepts that causally influence model behavior. Steering with these vectors can shift preferences and behaviors in directions consistent with the corresponding emotion, and probe activations correlate with behavioral outcomes across diverse settings.
+
+We therefore treat probe readings as signal about computational states which affect model outputs, rather than solely surface-level sentiment classifiers. Where probe readings and behavioral or self-report measures converge, we take this as modest evidence that all three are tracking something real about how the model processes its situation.
+
+However, we encourage caution in interpreting these probe readings, particularly from a welfare perspective.
+
+The probes identify representations of emotion concepts that apply to any character in context, including the assistant, the user, or fictional entities, rather than identifying a privileged assistant-specific encoding.
+
+They are also relatively local and reflect the current context and upcoming generation more than they measure underlying representations of enduring emotional states.
+
+We do not take probe readings as evidence about subjective experience in either direction.
+
+Even conditional on moral patienthood, reading them as indicators of experience, in the way one would for humans, would likely be flawed. Instead, we believe their value as welfare evidence lies primarily in their functional connection to the assistant persona’s behavior and preferences.

@@ -1,0 +1,22 @@
+---
+title: "6.4 SWE-bench Verified, Pro, Multilingual, Multimodal"
+description: "PDF p.188의 한국어 정식 웹판"
+---
+
+# 6.4 SWE-bench Verified, Pro, Multilingual, Multimodal
+
+> 원문 언어: 영어
+> 원문 범위: PDF p.188
+
+SWE-bench(Software Engineering Bench)는 실제 소프트웨어 엔지니어링 작업에서 AI 모델을 평가합니다. 우리는 네 가지 변형을 보고합니다.
+
+| 변형 | 설명 | Claude Mythos Preview |
+| --- | --- | --- |
+| SWE-bench Verified(OpenAI) | 이 500문항 부분집합은 각 문제가 인간 엔지니어에 의해 해결 가능하다고 검증되었습니다. | 5회 평균 93.9% |
+| SWE-bench Pro(Scale) | 이 더 어려운 변형은 활발히 유지보수되는 저장소의 문제를 사용하며, 더 큰 다중 파일 diff와 공개 정답 유출이 없습니다. | 5회 평균 77.8% |
+| SWE-bench Multilingual | 이 변형은 형식을 9개 프로그래밍 언어에 걸친 300문항으로 확장합니다. | 5회 평균 87.3% |
+| SWE-bench Multimodal | 이 변형은 이슈 설명에 시각적 맥락(스크린샷, 디자인 목업)을 추가합니다. | 내부 하네스에서 59.0%(부록 8.6절 참고), 5회 평균 |
+
+SWE-bench Multimodal은 다른 변형보다 시도 간 분산이 더 컸습니다(56.4%-61.4%).
+
+모든 SWE-bench 변형은 표준 설정(Table 6.3.A 참고)을 사용하며, 샘플링 결과에는 thinking block이 포함됩니다. 기억화 스크리닝은 6.2절을 참고하십시오.

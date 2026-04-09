@@ -1,0 +1,43 @@
+---
+title: "6.5 Terminal-Bench 2.0"
+description: "English canonical web edition for PDF pages 189-189"
+---
+
+# 6.5 Terminal-Bench 2.0
+
+> Canonical language: English
+> Source pages: PDF p.189
+
+Terminal-Bench 2.0, developed by researchers at Stanford University and the Laude Institute, tests AI models on real-world tasks in terminal and command-line environments.
+
+We ran Terminal-Bench 2.0 in the Harbor scaffold with the Terminus-2 harness and default parser.
+
+Each task runs in an isolated Kubernetes pod with:
+
+- guaranteed resources at 1× the benchmark-specified limits
+- a hard preemption ceiling at 3×
+- timeouts at 1× for benchmark fidelity
+
+Details on this configuration are available at our engineering blog.
+
+Claude Mythos Preview achieved 82% mean reward, averaged over 5 attempts for each one of the 89 unique tasks, for a total of 445 trials.
+
+We configured Claude Mythos Preview to run with:
+
+- maximum reasoning effort (adaptive mode)
+- 1M total token budget per task
+- 32K maximum output tokens per request
+
+Terminal-Bench is sensitive to inference latency: fixed wall-clock timeouts mean a slower-decoding endpoint completes fewer episodes per task. Our reported score uses a production API endpoint to account for these dynamics.
+
+Terminal-Bench 2.0 timeouts get quite restrictive at times, especially with thinking models, which risks hiding real capabilities jumps behind seemingly uncorrelated confounders like sampling speed.
+
+Moreover, some Terminal-Bench 2.0 tasks have ambiguities and limited resource specs that don’t properly allow agents to explore the full solution space, both of which are currently being addressed by the maintainers in the 2.1 update.
+
+To exclusively measure agentic coding capabilities net of the confounders, we also ran Terminal-Bench with the latest 2.1 fixes available on GitHub, while increasing the timeout limits to 4 hours, roughly four times the 2.0 baseline.
+
+This brought the mean reward to 92.1%.
+
+Under the same conditions, we measured GPT-5.4 with Codex CLI harness to achieve 75.3%, up from 68.3% under baseline specs.23
+
+23 We do not report a Gemini 3.1 Pro result with this setup. We struggled to reproduce previous best results, including our own tests, which matched the reported scores when the model was released in February.

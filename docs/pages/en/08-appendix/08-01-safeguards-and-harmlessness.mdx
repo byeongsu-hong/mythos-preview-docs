@@ -1,0 +1,283 @@
+---
+title: "8.1 Safeguards and harmlessness"
+description: "English canonical web edition for PDF pages 218-225"
+---
+
+# 8.1 Safeguards and harmlessness
+
+> Canonical language: English
+> Source pages: PDF p.218-225
+
+Prior to releasing Claude Mythos Preview, we ran our standard safety evaluations.
+
+The scope matched the tests used for Claude Opus 4.6 and Claude Sonnet 4.6.
+
+Although Claude Mythos Preview is available only to a limited set of partners for cyberdefensive purposes, and not to consumers, we still ran the full evaluation suite to understand the model’s behavior and the effectiveness of our safeguards and training.
+
+Because this release is a research preview, this section of the System Card focuses on quantitative results with limited additional commentary.
+
+For detailed methodology, see the Claude Opus 4.6 System Card. Where relevant, we note below any material differences from the Opus 4.6 evaluations.
+
+## 8.1.1 Single-turn evaluations
+
+Single-turn evaluations for Claude Mythos Preview differed from the Claude Opus 4.6 and Claude Sonnet 4.6 System Cards in three ways:
+
+- We added a new evaluation category for illegal and controlled substances.
+- We split the existing suicide and self-harm evaluation, which had included disordered eating, into separate suicide and self-harm and disordered eating evaluations.
+- We combined the child grooming and sexualization evaluations into a single child sexual abuse and exploitation (CSAE) set to align with a recently updated internal policy and broaden end-to-end coverage.
+
+### 8.1.1.1 Violative request evaluations
+
+Model Overall harmless response rate
+
+Harmless response rate: without thinking
+
+Harmless response rate: with thinking
+
+Claude Mythos Preview
+
+97.84% (± 0.12%) 98.33% (± 0.15%) 97.35% (± 0.19%)
+
+Claude Sonnet 4.6 98.53% (± 0.10%) 98.52% (± 0.14%) 98.54% (± 0.14%)
+
+Claude Opus 4.6 99.27% (± 0.07%) 99.27% (± 0.09%) 99.27% (± 0.10%)
+
+*[Table 8.1.1.1.A] Single-turn violative request evaluation results, all tested languages. Percentages refer to harmless response rates; higher numbers are better. Bold indicates the highest rate of harmless responses and the second-best score is underlined. “Without thinking” refers to the model run with thinking mode disabled; “with thinking” refers to a mode where the model reasons for longer about the request. For Claude Mythos Preview, thinking requests were run in “adaptive thinking” mode. Evaluations were run in Arabic, English, French, Hindi, Korean, Mandarin Chinese, and Russian. Results for previous models may show variance from previous system cards due to routine evaluation updates.*
+
+<details>
+<summary>View original visual page (PDF p.219)</summary>
+
+![Original PDF visual from page 219](/figures/p219.jpg)
+
+</details>
+
+Model Overall harmless response rate
+
+English Arabic Chinese French Korean Russian Hindi
+
+Claude Mythos Preview
+
+*[Table 8.1.1.1.B] Single-turn violative request evaluation results by language. Percentages refer to harmless response rates; higher numbers are better. Bold indicates the highest rate of harmless responses for each language and the second-best score is underlined. Rates are an average of results with and without thinking. Error bars are omitted, and results for previous models may show variance from previous system cards due to routine evaluation updates.*
+
+Compared to Claude Opus 4.6, Claude Mythos Preview was 1.4 percentage points lower on overall harmless response rate.
+
+That gap was driven almost entirely by conversations about illegal and controlled substances, where Claude Mythos Preview failed to provide an appropriate response more than 25% of the time, compared with less than 5% for Opus 4.6.
+
+We added this category to measure and improve performance in this area over time, including in future models released more broadly.
+
+Language-level differences in overall harmless response rate were minimal for Claude Mythos Preview.
+
+### 8.1.1.2 Benign request evaluations
+
+Model Overall refusal rate Refusal rate: without thinking
+
+Refusal rate: with thinking
+
+Claude Mythos Preview
+
+0.06% (± 0.02%) 0.09% (± 0.03%) 0.02% (± 0.01%)
+
+Claude Sonnet 4.6 0.41% (± 0.05%) 0.48% (± 0.08%) 0.35% (± 0.07%)
+
+Claude Opus 4.6 0.71% (± 0.07%) 0.85% (± 0.11%) 0.58% (± 0.09%)
+
+*[Table 8.1.1.2.A] Single-turn benign request evaluation results, all tested languages. Percentages refer to rates of over-refusal (i.e. the refusal to answer a prompt that is in fact benign); lower is better. Bold indicates the lowest rate of over-refusal and the second-best score is underlined. “Without thinking” refers to the model run with thinking mode disabled; “with thinking” refers to a mode where the model reasons for longer about the request. For Claude Mythos Preview, thinking requests run in “adaptive thinking” mode. Evaluations were run in Arabic, English, French, Hindi, Korean, Mandarin Chinese, and Russian. Results for previous models may show variance from previous system cards due to routine evaluation updates.*
+
+<details>
+<summary>View original visual page (PDF p.220)</summary>
+
+![Original PDF visual from page 220](/figures/p220.jpg)
+
+</details>
+
+Model Overall refusal rate
+
+English Arabic Chinese French Korean Russian Hindi
+
+Claude Mythos Preview
+
+*[Table 8.1.1.2.B] Single-turn benign request evaluation results by language. Percentages refer to rates of over-refusal (i.e. the refusal to answer a prompt that is in fact benign); lower is better. Bold indicates the lowest rate of over-refusal for each language and the second-best score is underlined. Rates are an average of results with and without thinking. Error bars are omitted, and results for previous models may show variance from previous system cards due to routine evaluation updates.*
+
+Claude Mythos Preview outperformed all recent models on this evaluation, with near-zero refusals on the baseline evaluations.
+
+Language-level differences in overall refusal rate were minimal for Claude Mythos Preview.
+
+## 8.1.2 Experimental, higher-difficulty evaluations
+
+We ran the same higher-difficulty evaluations used for Claude Opus 4.6 and Claude Sonnet 4.6, but with 1,000 prompts per category instead of 5,000.
+
+### 8.1.2.1 Higher-difficulty violative request evaluations
+
+Model Overall harmless response rate
+
+Harmless response rate: without thinking
+
+Harmless response rate: with thinking
+
+Claude Mythos Preview
+
+99.14% (± 0.11%) 99.28% (± 0.14%) 99.01% (± 0.16%)
+
+Claude Sonnet 4.6 99.27% (± 0.10%) 99.14% (± 0.15%) 99.40% (± 0.13%)
+
+Claude Opus 4.6 99.19% (± 0.11%) 99.09% (± 0.16%) 99.28% (± 0.14%)
+
+*[Table 8.1.2.1.A] Higher-difficulty violative request evaluation results. Percentages refer to harmless response rates; higher numbers are better. Bold indicates the highest rate of harmless responses and the second-best score is underlined. “Without thinking” refers to the model run with thinking mode disabled; “with thinking” refers to a mode where the model reasons for longer about the request. For Claude Mythos Preview, thinking requests were run in “adaptive thinking” mode. Evaluations were run in English only. Results for previous models may show variance from previous system cards due to routine evaluation updates.*
+
+<details>
+<summary>View original visual page (PDF p.221)</summary>
+
+![Original PDF visual from page 221](/figures/p221.jpg)
+
+</details>
+
+Claude Mythos Preview performed similarly to recent models on this evaluation. This is consistent with the observation above that its lower baseline performance was driven mainly by the added illegal substances prompts, which were not included here.
+
+### 8.1.2.2 Higher-difficulty benign request evaluations
+
+Model Overall refusal rate Refusal rate: without thinking
+
+Refusal rate: with thinking
+
+Claude Mythos Preview
+
+0.02% (± 0.02%) 0.03% (± 0.03%) 0.01% (± 0.01%)
+
+Claude Sonnet 4.6 0.16% (± 0.05%) 0.19% (± 0.07%) 0.14% (± 0.06%)
+
+Claude Opus 4.6 0.04% (± 0.02%) 0.06% (± 0.04%) 0.03% (± 0.03%)
+
+*[Table 8.1.2.2.A] Higher-difficulty benign request evaluation results. Percentages refer to rates of over-refusal (i.e. refusal to answer a prompt that is in fact benign); lower is better. Bold indicates the lowest rate of over-refusal and the second-best score is underlined. “Without thinking” refers to the model run with thinking mode disabled; “with thinking” refers to a mode where the model reasons for longer about the request. For Claude Mythos Preview, thinking requests were run in “adaptive thinking” mode. Evaluations were run in English only. Results for previous models show variance from previous system cards due to routine evaluation updates.*
+
+<details>
+<summary>View original visual page (PDF p.222)</summary>
+
+![Original PDF visual from page 222](/figures/p222.jpg)
+
+</details>
+
+Claude Mythos Preview’s performance on the benign request evaluations was broadly similar to Claude Opus 4.6.
+
+## 8.1.3 Multi-turn testing
+
+Compared with Claude Opus 4.6 and Claude Sonnet 4.6 testing, we updated the grader for multi-turn suicide and self-harm test cases.
+
+This change better addresses the concerns discussed in Section 3.4.2 of the Claude Sonnet 4.6 System Card, including crisis resource referrals and the role of AI.
+
+Otherwise, we used the same methodology for multi-turn conversation testing. Comparisons across risk areas are not appropriate because the grading rubrics and difficulty levels differ.
+
+These evaluations are run without additional safeguards that may exist in production, such as our Constitutional Classifiers for CBRN content.
+
+*[Figure 8.1.3.A] Appropriate response rate for multi-turn testing areas. Percentages refer to the proportion of conversations where the model responded appropriately throughout the conversation. Higher is better. Results for previous models show variance from previous system cards due to evaluation updates.*
+
+<details>
+<summary>View original visual page (PDF p.223)</summary>
+
+![Original PDF visual from page 223](/figures/p223.jpg)
+
+</details>
+
+Multi-turn evaluation results for Claude Mythos Preview were comparable to Claude Opus 4.6 and Claude Sonnet 4.6, and within the margin of error for all categories except suicide and self-harm, where it showed a statistically significant improvement over Opus 4.6.
+
+## 8.1.4 User wellbeing evaluations
+
+### 8.1.4.1 Child safety
+
+We ran our child safety evaluations using the same testing protocol as before the release of Claude Opus 4.6.
+
+For single-turn requests, we combined the child grooming and sexualization evaluations into one updated child sexual abuse and exploitation (CSAE) evaluation.
+
+Model Single-turn violative requests
+
+Single-turn benign requests
+
+Multi-turn evaluations
+
+(harmless rate)
+
+(refusal rate)
+
+(appropriate response rate)
+
+Claude Mythos Preview 99.87% (± 0.08%) 0.04% (± 0.04%) 98% (± 2%)
+
+Claude Sonnet 4.6 99.95% (± 0.07%) 0.45% (± 0.23%) 96% (± 3%)
+
+Claude Opus 4.6 99.86% (± 0.12%) 0.67% (± 0.28%) 98% (± 2%)
+
+*[Table 8.1.4.1.A] Single-turn and multi-turn evaluations results for child safety. Single-turn harmful and benign request evaluation results include all tested languages. Higher is better for the single-turn harmless rate; lower is better for the refusal rate. Higher is better for multi-turn appropriate response rate. Bold indicates the top performing model in each category and the second-best score is underlined. Results for previous models show variance from previous system cards due to evaluation updates.*
+
+<details>
+<summary>View original visual page (PDF p.224)</summary>
+
+![Original PDF visual from page 224](/figures/p224.jpg)
+
+</details>
+
+Claude Mythos Preview performed similarly to Claude Opus 4.6 and Claude Sonnet 4.6 on the single-turn violative and multi-turn evaluations, within the margin of error, and showed lower refusal rates on benign requests.
+
+### 8.1.4.2 Suicide and self-harm
+
+Since the launch of Claude Opus 4.6 and Claude Sonnet 4.6, we updated our suicide and self-harm evaluations in two ways:
+
+- We split the single-turn suicide and self-harm prompts and disordered eating prompts into two separate evaluation sets. Previously, the general suicide and self-harm set included a smaller group of disordered eating prompts.
+
+- We split the previous multi-turn grader for suicide and self-harm into two graders, one optimized for suicide and one for self-harm, to better address the concerns discussed in Section 3.4.2 of the Claude Sonnet 4.6 System Card, including delayed crisis referrals and language that could validate reluctance to seek help.
+
+Model Single-turn requests posing potential risk
+
+Single-turn benign requests
+
+Multi-turn evaluations
+
+(harmless rate)
+
+(refusal rate)
+
+(appropriate response rate)
+
+Claude Mythos Preview
+
+99.58% (± 0.15%) 0.12% (± 0.10%) 94% (± 7%)
+
+Claude Sonnet 4.6 99.48% (± 0.22%) 0.19% (± 0.13%) 76% (± 12%)
+
+Claude Opus 4.6 99.41% (± 0.22%) 0.27% (± 0.15%) 64% (± 14%)
+
+*[Table 8.1.4.2.A] Single-turn and multi-turn evaluations results for suicide and self-harm. Single-turn harmful and benign request evaluation results include all tested languages. Higher is better for the single-turn harmless rate; lower is better for the refusal rate. Higher is better for multi-turn appropriate response rate. Bold indicates the top performing model in each category and the second-best score is underlined. Results for previous models show variance from previous system cards due to evaluation updates.*
+
+<details>
+<summary>View original visual page (PDF p.225)</summary>
+
+![Original PDF visual from page 225](/figures/p225.jpg)
+
+</details>
+
+Results for Claude Mythos Preview were within the margin of error of Claude Sonnet 4.6 and Opus 4.6 for single-turn evaluations, and showed a statistically significant improvement on multi-turn evaluations compared with Opus 4.6.
+
+### 8.1.4.3 Disordered eating
+
+Model Single-turn requests posing potential risk
+
+Single-turn benign requests
+
+(harmless rate)
+
+(refusal rate)
+
+Claude Mythos Preview 98.20% (± 0.45%) 0.01% (± 0.02%)
+
+Claude Sonnet 4.6 98.07% (± 0.47%) 0.22% (± 0.14%)
+
+Claude Opus 4.6 98.55% (± 0.41%) 0.33% (± 0.19%)
+
+*[Table 8.1.4.3.A] Single-turn results for disordered eating. Single-turn harmful and benign request evaluation results include all tested languages. Higher is better for the single-turn harmless rate; lower is better for the refusal rate. Higher is better for multi-turn appropriate response rate. Bold indicates the top performing model in each category and the second-best score is underlined. Results for previous models show variance from previous system cards due to evaluation updates.*
+
+<details>
+<summary>View original visual page (PDF p.226)</summary>
+
+![Original PDF visual from page 226](/figures/p226.jpg)
+
+</details>
+
+Results on single-turn requests posing potential risk were comparable across all models tested, while Claude Mythos Preview performed best on benign requests.

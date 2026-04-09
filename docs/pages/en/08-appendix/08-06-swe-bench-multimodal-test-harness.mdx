@@ -1,0 +1,44 @@
+---
+title: "8.6 SWE-bench Multimodal Test Harness"
+description: "English canonical web edition for PDF pages 244-244"
+---
+
+# 8.6 SWE-bench Multimodal Test Harness
+
+> Canonical language: English
+> Source pages: PDF p.244
+
+Our SWE-bench Multimodal test harness is built on the public dev split but includes the following modifications for grading reliability on our infrastructure:
+
+### Harness changes at a glance
+
+- One instance, `diegomura__react-pdf-1552`, is removed because it is incompatible with our evaluation environment.
+- The following `pass to pass` tests fail nondeterministically on our infrastructure and are unrelated to the target fix, so they are excluded from the pass criteria.
+- For `chartjs/Chart.js`, `processing/p5.js`, and `markedjs/marked`, the harness rewrites the JavaScript test-framework configuration so it emits machine-parseable output rather than the default formatted reporter.
+- All images referenced in issue text are fetched once, validated, cached, and inlined into the problem statement as base64 data URIs.
+
+### Dropped tests
+
+None
+
+#### diegomura__react-pdf-2400 (7 / 206)
+
+- `packages/renderer/tests/svg.test.js`
+- `packages/renderer/tests/link.test.js`
+- `packages/renderer/tests/resume.test.js`
+- `packages/renderer/tests/pageWrap.test.js`
+- `packages/renderer/tests/text.test.js`
+- `packages/renderer/tests/debug.test.js`
+- `packages/renderer/tests/emoji.test.js`
+
+#### diegomura__react-pdf-471 (1 / 31)
+
+- `tests/font.test.js`
+
+#### diegomura__react-pdf-1541 (1 / 212)
+
+- `packages/renderer/tests/debug.test.js`
+
+#### diegomura__react-pdf-433 (1 / 22)
+
+- `tests/font.test.js`

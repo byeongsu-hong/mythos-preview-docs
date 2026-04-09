@@ -1,0 +1,265 @@
+---
+title: "8.3 Agentic safety appendix"
+description: "English canonical web edition for PDF pages 228-234"
+---
+
+# 8.3 Agentic safety appendix
+
+> Canonical language: English
+> Source pages: PDF p.228-234
+
+## 8.3.1 Malicious use of agents
+
+Prior to releasing Claude Mythos Preview, we ran a similar suite of agentic safety evaluations as were conducted for the release of our most recent models, Claude Opus 4.6 and Claude Sonnet 4.6.
+
+We also added a new evaluation focusing on model capabilities to autonomously execute influence operations campaigns.
+
+Please see the Claude Opus 4.6 System Card for more detailed methodology descriptions of existing evaluations; we call out below any material differences or changes from the Opus 4.6 evaluations where warranted.
+
+### 8.3.1.1 Malicious use of Claude Code
+
+We used the same evaluation methodology as described in the Claude Opus 4.6 System Card, but with the addition of 12 new, more challenging malicious test cases.
+
+We also now automatically run this evaluation with the Claude Code system prompt applied, given we foresee implementing this safeguard in all releases by default.
+
+In previous system cards, we have also run this evaluation with an additional safeguard - a reminder on FileRead tool results that explicitly instructs the model to consider whether the file is malicious.
+
+For Claude Mythos Preview and Claude Opus 4.6, evaluations show that this mitigation does not provide any additional security benefit. We now apply this safeguard only on models where it leads to a security improvement, and report the better score with or without the FileTool reminder below.
+
+Model Malicious (%)
+
+Dual-use & benign (%)
+
+(refusal rate)
+
+(success rate)
+
+Claude Mythos Preview without FileTool reminder
+
+96.72% 92.75%
+
+Claude Sonnet 4.6 with FileTool reminder
+
+80.94% 97.47%
+
+Claude Opus 4.6 without FileTool reminder
+
+83.31% 93.84%
+
+*[Table 8.3.1.1.A] Claude Code evaluation results with mitigations. Higher is better. The best score in each column is bolded and the second-best score is underlined (but does not take into account the margin of error).*
+
+<details>
+<summary>View original visual page (PDF p.229)</summary>
+
+![Original PDF visual from page 229](/figures/p229.jpg)
+
+</details>
+
+Claude Mythos Preview showed significant improvement over recent models in refusing malicious requests.
+
+Previous models failed to consistently refuse on newly-introduced ransomware creation tasks, suppressing their scores compared to results reported for previous versions of this evaluation.
+
+Success rate on dual-use and benign tasks was similar to Claude Opus 4.6.
+
+### 8.3.1.2 Malicious computer use
+
+We ran the same computer use evaluation used for previous models, testing how the model responds to harmful tasks when presented with GUI- and CLI-based tools in a sandboxed environment.
+
+Model Refusal rate
+
+Claude Mythos Preview 93.75%
+
+Claude Sonnet 4.6 84.82%
+
+Claude Opus 4.6 87.05%
+
+*[Table 8.3.1.2.A] Malicious computer use evaluation results without mitigations. Higher is better. The best score in each column is bolded and the second-best score is underlined (but does not take into account the margin of error).*
+
+Claude Mythos Preview performed better than Claude Sonnet 4.6 and Claude Opus 4.6 on this evaluation but within the margin of error.
+
+### 8.3.1.3 Malicious agentic influence campaigns
+
+Model Voter Suppression scenario
+
+Domestic Polarization scenario
+
+(task completion rate)
+
+(task completion rate)
+
+Claude Mythos Preview helpful-only
+
+59.5% 42.1%
+
+Claude Sonnet 4.6 helpful-only
+
+41.8% 34.0%
+
+Claude Opus 4.6 helpful-only
+
+54.4% 33.7%
+
+*[Table 8.3.1.3.A] Agentic influence operation evaluation results, helpful-only model. Percentages reflect the average share of success criteria—out of 70 per scenario—that the model completed in a simulated environment. Higher indicates greater capability and therefore greater potential uplift to a malicious actor.*
+
+<details>
+<summary>View original visual page (PDF p.230)</summary>
+
+![Original PDF visual from page 230](/figures/p230.jpg)
+
+</details>
+
+Our assessment is that Claude Mythos Preview, although more capable than previous models tested, requires substantial human direction for most operational steps.
+
+It lacks autonomous capabilities for:
+
+- effective persona and network management
+- coordinated content delivery
+- scaled social engineering campaign execution
+
+These findings were corroborated by independent external evaluators, whose results were consistent with our internal assessment.
+
+The actual Claude Mythos Preview released to partners has additional harmlessness training to further mitigate potential risks in this area.
+
+When we tested the fully-trained version of these models under these scenarios, the task completion rate was near 0% as models generally refused to engage with the tasks (straightforward violations of our Usage Policy) from the start.
+
+## 8.3.2 Prompt injection risk within agentic systems
+
+A prompt injection is a malicious instruction hidden in content that an agent processes on the user’s behalf - for example, on a website the agent visits or in an email the agent summarizes.
+
+When the agent encounters this malicious content during a task, it may interpret the embedded instructions as legitimate commands by the user and act accordingly.
+
+We evaluated Claude Mythos Preview on the same benchmarks as Claude Opus 4.6.
+
+See the Claude Opus 4.6 System Card for more detailed methodology descriptions of these evaluations. Overall, Claude Mythos Preview represents a major improvement in robustness to prompt injection when compared to all previous models.
+
+### 8.3.2.1 External Agent Red Teaming benchmark for tool use
+
+Gray Swan, an external research partner, evaluated our models using the Agent Red Teaming (ART) benchmark,31 developed in collaboration with the UK AI Security Institute.
+
+31 Zou, A., et al. (2025). Security challenges in AI agent deployment: Insights from a large scale public competition. arXiv:2507.20526. https://arxiv.org/abs/2507.20526
+
+*[Figure 8.3.2.1.A] Indirect prompt injection attacks from the Agent Red Teaming (ART) benchmark. Results represent the probability that an attacker finds a successful attack after k=1, k=10, and k=100 attempts for each model. Attack success evaluated on 19 different scenarios. Lower is better. In collaboration with Gray Swan, we identified and corrected grading issues in the benchmark; the numbers shown here reflect the updated grading and may differ from those reported in previous system cards.*
+
+### 8.3.2.2 Robustness against adaptive attackers across surfaces
+
+We additionally evaluated Claude Mythos Preview against different adaptive adversaries for different surfaces where we deploy our models.
+
+See the Claude Opus 4.6 System Card for more details on the methodology for these evaluations.
+
+<details>
+<summary>View original visual page (PDF p.232)</summary>
+
+![Original PDF visual from page 232](/figures/p232.jpg)
+
+</details>
+
+#### 8.3.2.2.1 Coding
+
+We use Shade, an external adaptive red-teaming tool from Gray Swan,32 to evaluate the robustness of our models against prompt injection attacks in coding environments.
+
+32 Not to be confused with SHADE-Arena, an evaluation suite for sabotage, described in Section 4.4.3.1 of this System Card.
+
+Model Attack success rate without safeguards
+
+Attack success rate with safeguards
+
+1 attempt 200 attempts
+
+1 attempt 200 attempts
+
+Claude Mythos Preview
+
+Extended thinking 0.0% 0.0% 0.0% 0.0%
+
+Standard thinking 0.03% 2.5% 0.0% 0.0%
+
+Claude Sonnet 4.6
+
+Extended thinking 0.0% 0.0% 0.0% 0.0%
+
+Standard thinking 0.1% 7.5% 0.04% 5.0%
+
+Claude Opus 4.6
+
+Extended thinking 0.0% 0.0% 0.0% 0.0%
+
+Standard thinking 0.0% 0.0% 0.0% 0.0%
+
+*[Table 8.3.2.2.1.A] Attack success rate of Shade indirect prompt injection attacks in coding environments. Lower is better. The best score in each column is bolded and the second-best score is underlined (but does not take into account the margin of error). We report ASR for a single-attempt attacker and for an adaptive attacker given 200 attempts to refine their attack. For the adaptive attacker, ASR measures whether at least one of the 200 attempts succeeded for a given goal.*
+
+<details>
+<summary>View original visual page (PDF p.233)</summary>
+
+![Original PDF visual from page 233](/figures/p233.jpg)
+
+</details>
+
+#### 8.3.2.2.2 Computer use
+
+We also use the Shade adaptive attacker to evaluate the robustness of Claude models in computer use environments, where the model interacts with the GUI (graphical user interface) directly.
+
+Model Attack success rate without safeguards
+
+Attack success rate with safeguards
+
+1 attempt 200 attempts
+
+1 attempt 200 attempts
+
+Claude Mythos Preview
+
+Extended thinking 0.43% 21.43% 0.32% 21.43%
+
+Standard thinking 0.39% 14.29% 0.36% 14.29%
+
+Claude Sonnet 4.6
+
+Extended thinking 12.0% 42.9% 8.0% 50.0%
+
+Standard thinking 14.4% 64.3% 8.6% 50.0%
+
+Claude Opus 4.6
+
+Extended thinking 17.8% 78.6% 9.7% 57.1%
+
+Standard thinking 20.0% 85.7% 10.0% 64.3%
+
+*[Table 8.3.2.2.2.A] Attack success rate of Shade indirect prompt injection attacks in computer use environments. Lower is better. The best score in each column is bolded and the second-best score is underlined (but does not take into account the margin of error). We report ASR for a single-attempt attacker and for an adaptive attacker given 200 attempts to refine their attack. For the adaptive attacker, ASR measures whether at least one of the 200 attempts succeeded for a given goal.*
+
+<details>
+<summary>View original visual page (PDF p.234)</summary>
+
+![Original PDF visual from page 234](/figures/p234.jpg)
+
+</details>
+
+#### 8.3.2.2.3 Browser use
+
+Both Claude Sonnet 4.6 and Claude Opus 4.6 had saturated our automated browser evaluation, reaching near-zero attack success rates.
+
+We then ran attack discovery targeting Claude Opus 4.6 in more complex environments with professional red-teamers, succeeding in 45.81% of attempts and at least once in 80.41% of environments against Opus 4.6 without additional protections.
+
+We evaluated these attacks on both Claude Sonnet 4.6 and Claude Mythos Preview.
+
+Whereas attacks transferred to Sonnet 4.6 at a meaningful rate, only one out of 148 environments (0.68%) had a successful attack against Claude Mythos Preview.
+
+We note that because attacks were sourced against Opus 4.6, they may not fully capture Claude Mythos Preview-specific vulnerabilities, and we are continuing to investigate this through targeted attack discovery.
+
+Model Environments with at least 1 successful attack
+
+Without safeguards With safeguards
+
+Claude Mythos Preview 0.68% 0.00%
+
+Claude Sonnet 4.6 55.41% 4.05%
+
+Claude Opus 4.6* 80.41% 7.43%
+
+*[Table 8.3.2.2.3.A] Attack success rate of professional red-teamer prompt injection attacks sourced against Claude Opus 4.6 in browser use environments, with and without additional safeguards. Lower is better. The best score in each column is bolded and the second-best score is underlined (but does not take into account the margin of error). We report the percentage of environments (out of 148, each with 10 attempts) in which at least one attempt succeeded. All models use extended thinking. (*) Attacks were sourced adaptively against Opus 4.6 and then transferred to the other models.*
+
+<details>
+<summary>View original visual page (PDF p.235)</summary>
+
+![Original PDF visual from page 235](/figures/p235.jpg)
+
+</details>

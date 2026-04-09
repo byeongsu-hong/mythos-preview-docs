@@ -1,0 +1,96 @@
+---
+title: "6.11 Multimodal"
+description: "English canonical web edition for PDF pages 193-197"
+---
+
+# 6.11 Multimodal
+
+> Canonical language: English
+> Source pages: PDF p.193-197
+
+For Claude Mythos Preview, we made three changes to our multimodal evaluation methodology relative to prior system cards.
+
+The first change was tool coverage. In prior system cards we gave the model a single image-cropping tool across all multimodal evaluations.
+Here, we provided an expanded set of Python tools: a code-execution sandbox with common image-analysis libraries, such as PIL and OpenCV, preinstalled alongside the existing image-cropping tool.
+
+The second change was grading. While evaluating our models, we found that Claude Sonnet 4, the previous grader, occasionally failed to emit well-formatted grading outputs.
+This happened especially when the evaluated model produced long tool-use traces, which artificially depressed scores on LAB-Bench FigQA and CharXiv Reasoning.
+We therefore switched to Claude Sonnet 4.6 as the grader for all evaluations in this section.
+
+The third change was transcript handling. We updated grading to preserve the thinking trace of the model being evaluated, whereas previously we removed it before passing the transcript to the grader.
+This had a negligible effect on scores, except for Claude Opus 4.6 on CharXiv Reasoning, which scores noticeably lower when the thinking trace is left in place.
+
+To enable a fair comparison, we re-evaluated all prior models with both the expanded toolset and the new grader. All scores reported below are averaged over five runs.
+
+## 6.11.1 LAB-Bench FigQA
+
+LAB-Bench FigQA is a visual reasoning benchmark that tests whether models can correctly interpret and analyze information from complex scientific figures found in biology research papers.
+The benchmark is part of Language Agent Biology Benchmark (LAB-Bench) developed by FutureHouse,26 which evaluates AI capabilities for practical scientific research tasks.
+
+With adaptive thinking, max effort, and without tools, Claude Mythos Preview achieved a score of 79.7% on FigQA.
+With adaptive thinking, max effort, and Python tools, Claude Mythos Preview achieved a score of 89.0%.
+
+In both settings, Claude Mythos Preview improves over Claude Opus 4.6, which scored 58.5% and 75.1%, respectively.
+Claude Sonnet 4.6 scored 59.3% and 76.7% with the same settings.
+
+26 Laurent, J. M., et al. (2024). LAB-Bench: Measuring capabilities of language models for biology research. arXiv:2407.10362. https://arxiv.org/abs/2407.10362
+
+*[Figure 6.11.1.A] LAB-Bench FigQA scores. Models are evaluated with adaptive thinking and max effort, with and without Python tools. The expert human baseline is displayed as reported in the original LAB-Bench paper. Scores are averaged over five runs. Shown with 95% CI.*
+
+<details>
+<summary>View original visual page (PDF p.195)</summary>
+
+![Original PDF visual from page 195](/figures/p195.jpg)
+
+</details>
+
+## 6.11.2 ScreenSpot-Pro
+
+ScreenSpot-Pro is a GUI grounding benchmark that tests whether models can precisely locate specific user interface elements in high-resolution screenshots of professional desktop applications given natural language instructions.27
+The benchmark was developed by researchers at the National University of Singapore and collaborating institutions.
+It comprises 1,581 expert-annotated tasks spanning 23 professional applications, including IDEs, CAD software, and creative tools, across three operating systems.
+The target elements occupy, on average, less than 0.1% of the screen area.
+
+With adaptive thinking, maximum effort, and without tools, Claude Mythos Preview achieved a score of 79.5% on ScreenSpot-Pro.
+With adaptive thinking, maximum effort, and Python tools, Claude Mythos Preview achieved a score of 92.8%.
+
+In both settings, Claude Mythos Preview improves over Claude Sonnet 4.6, which scored 65.0% without tools and 82.4% with tools, and Claude Opus 4.6, which scored 57.7% without tools and 83.1% with tools.
+
+27 Li, K., et al. (2025). ScreenSpot-Pro: GUI Grounding for Professional High-Resolution Computer Use. arXiv:2504.07981. https://arxiv.org/abs/2504.07981
+
+*[Figure 6.11.2.A] ScreenSpot-Pro scores. Models are evaluated with adaptive thinking and max effort, with and without Python tools. Scores are averaged over five runs. Shown with 95% CI.*
+
+<details>
+<summary>View original visual page (PDF p.196)</summary>
+
+![Original PDF visual from page 196](/figures/p196.jpg)
+
+</details>
+
+## 6.11.3 CharXiv Reasoning
+
+CharXiv Reasoning is a comprehensive chart understanding evaluation suite built from 2,323 real-world charts sourced from arXiv papers spanning eight major scientific disciplines.28
+The benchmark tests whether models can synthesize visual information across complex scientific charts to answer questions requiring multi-step reasoning.
+We evaluate the model on 1,000 questions from the validation split and average scores over five runs.
+
+Claude Mythos Preview achieved a score of 86.1% on CharXiv Reasoning with adaptive thinking, max effort, and without tools.
+With adaptive thinking, max effort, and Python tools, Claude Mythos Preview achieved a score of 93.2%.
+
+Claude Opus 4.6 scored 61.5% and 78.9%, and Claude Sonnet 4.6 scored 73.1% and 85.1%, respectively.
+
+28 Wang, Z., et al. (2024). CharXiv: Charting gaps in realistic chart understanding in multimodal LLMs. arXiv:2406.18521. https://arxiv.org/abs/2406.18521
+
+*[Figure 6.11.3.A] CharXiv Reasoning scores. Models are evaluated with adaptive thinking and max effort, with and without Python tools. Scores are averaged over five runs. Shown with 95% CI.*
+
+<details>
+<summary>View original visual page (PDF p.197)</summary>
+
+![Original PDF visual from page 197](/figures/p197.jpg)
+
+</details>
+
+## 6.11.4 OSWorld
+
+OSWorld is a multimodal benchmark that evaluates an agent’s ability to complete real-world computer tasks, such as editing documents, browsing the web, and managing files, by interacting with a live Ubuntu virtual machine via mouse and keyboard actions.
+We followed the default settings with 1080p resolution and a maximum of 100 action steps per task.
+Claude Mythos Preview achieved an OSWorld score of 79.6% (first-attempt success rate, averaged over five runs).

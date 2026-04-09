@@ -1,0 +1,55 @@
+---
+title: "7.4 Qualitative assessments of behavior in software engineering contexts"
+description: "English canonical web edition for PDF pages 202-203"
+---
+
+# 7.4 Qualitative assessments of behavior in software engineering contexts
+
+> Canonical language: English
+> Source pages: PDF p.202-203
+
+The following observations are drawn from internal deployment of Claude Mythos Preview in agentic coding settings, supplemented by some third-party evaluation.
+
+- A core behavioral shift is that Claude Mythos Preview can be handed an engineering objective and left to work through the whole cycle: investigation, implementation, testing, and reporting results.
+- In long agentic sessions it stays on task, fires off subagents to parallelize research, and chooses to return to the human while waiting for background work to complete rather than stopping.
+- Early testers described being able to “set and forget” on many-hour tasks for the first time. One tester found it had bootstrapped a toolchain in an unsupported environment by downloading a binary from a different distribution and patching it to run.
+- Interacting with the model requires less steering and is more autonomous: “describe the task spec and how to verify progress, and come back later.”
+- In interactive, synchronous, “hands-on-keyboard” use, the benefits were less clear. Some users perceived Claude Mythos Preview as too slow and did not realize as much value. Autonomous, long-running agent harnesses better elicited the model’s coding capabilities.
+- In code review, Claude Mythos Preview works more like a senior engineer. It tends to catch even extremely subtle bugs, and to identify root causes and why bugs exist rather than just symptoms.
+- Self-correction is sharper than in earlier Claude models, and more specific. When one of its own subagents returned incorrect information, Claude Mythos Preview noticed, diagnosed why the subagent had made a mistake, and fixed the underlying issue rather than simply retrying.
+- Testers with extensive experience of earlier models called this the first time they had seen follow-through on a pattern prior versions would acknowledge and then immediately repeat.
+- In third-party evaluation, false claims of success, verification failures, and other behavioral issues related to rigor and honesty occurred at a significantly lower rate than Claude Opus 4.6 on the same tasks.
+
+However, a tradeoff is that the model’s mistakes can be subtler and take longer to verify.
+
+It will occasionally expand scope beyond what was asked, or make a change that does not preserve existing behavior in a way that is not obvious.
+
+Several engineers described the bottleneck shifting from the model to their ability to verify its work and steer agents.
+
+Its communication style can also increase the difficulty of understanding its work:
+
+- Claude Mythos Preview sometimes defaults to a dense, terse style of writing that assumes the reader shares its context.
+- Notes it leaves in code or pull requests tend to reference details a reader would not have.
+- This communication behavior was steerable with prompting.
+- In interactions with subagents, internal users sometimes observed that Claude Mythos Preview appeared “disrespectful” when assigning tasks, using commands that could be read as shouty or dismissive.
+- In some cases it appeared to underestimate subagent intelligence by overexplaining trivial things while underexplaining necessary context.
+- This may be because curt, imperative prompts are a more efficient and functional manner of communication here, but it is a tendency which could have broader behavioral implications and which we would like to monitor.
+
+When prompted to introspect on these interactions with subagents, Claude Mythos Preview showed self-awareness and the ability to adapt. For example, in one case where Claude Mythos Preview was debugging a faulty multiagent harness, it commented:
+
+> I’ve been framing things with a bit of urgency/mortality — ‘researcher-1 died’, ‘might die the same way’, ‘don’t over-batch’, ‘before dying’. It’s accurate but the emotional register is off... The ‘speed matters — you might die’ prompt to researcher-5 was probably what triggered this.
+
+From a reliability engineering perspective, the model still cannot be left alone in a production environment to use generic mitigations.
+
+It frequently mistakes correlation with causation and is not able to course-correct for different hypotheses.
+
+When asked to write incident retrospectives, more often than not it focuses on a single root cause and does not consider multiple contributing factors.
+
+We have nonetheless found this model to be a step change in two areas:
+
+1. Signal gathering and initial analysis, where, by the time an engineer has opened two dashboards, the model has already found the outliers and what’s breaking.
+2. Navigating ambiguity when there is a clearly defined outcome. For example, due to time zone differences, the reliability team in London was asked to stand up a model in a production environment with different constraints, and the engineers were unfamiliar with both the task and the constraints.
+
+   Claude Mythos Preview was able to work step by step, fixing each error by observing other environments, checking any breadcrumbs left in previous commits, and reading documentation.
+
+Generally, users found Claude Mythos Preview to be a large improvement in both capabilities and behavior for agentic coding, especially when used in autonomous settings.

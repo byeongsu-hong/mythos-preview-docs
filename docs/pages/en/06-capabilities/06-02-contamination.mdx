@@ -1,0 +1,106 @@
+---
+title: "6.2 Contamination"
+description: "English canonical web edition for PDF pages 183-186"
+---
+
+# 6.2 Contamination
+
+> Canonical language: English
+> Source pages: PDF p.183-186
+
+Answers to the questions on public benchmarks can inadvertently appear in a model’s training data, inflating the scores the model can achieve.
+
+We take several steps to decontaminate our evaluations; see Section 2.2 of the Claude Opus 4.5 System Card for the full methodology. For multimodal decontamination, we additionally drop any training sample with an image whose perceptual hash matches that of an image contained in a multimodal evaluation.
+
+Below, we discuss three evaluations where the problem of contamination is particularly salient.
+
+## 6.2.1 SWE-bench evaluations
+
+We analyze SWE-bench Verified, Multilingual, and Pro to check for memorization, where a model reproduces solutions from training data rather than deriving them independently.
+
+We ran multiple filters across all trials to remove flagged problems at a range of thresholds. Re-scoring on this filtered subset does not change Claude Mythos Preview’s ranking, and its wide margin of improvement vs. Claude Opus 4.6 remains after excluding flagged problems.
+
+The consistency of gains across both public and private agentic coding benchmarks, and across the clean and full splits of these evaluations, shows that memorization is not a primary explanation for Claude Mythos Preview’s improvement in SWE-bench evaluations.
+
+Each benchmark draws problems from open-source repositories, and therefore the contents can appear in training corpora.
+
+We apply corpus-level decontamination, but we still observe some signs of memorization in all three benchmarks.
+
+For instance, in one problem, the model’s generated patch reproduced the reference solution’s exact helper functions, although it independently derives, builds, and tests a solution before seeming to "recall" the ground-truth patch at the end. OpenAI documented similar concerns for SWE-bench Verified.
+
+To detect memorization, we use a Claude-based auditor that compares each model-generated patch against the gold patch and assigns a [0, 1] memorization probability. The auditor weighs concrete signals:
+
+- verbatim code reproduction when alternative approaches exist
+- distinctive comment text matching ground truth
+- more of the same kind of evidence
+
+It is instructed to discount overlap that any competent solver would produce given the problem constraints. A complementary rule-based check flags substantial verbatim comment overlap with the reference solution.
+
+We run both detectors over every attempt by all models, and mark a problem as potentially memorized if any attempt is flagged. Removing the union of flagged problems across all models and attempts is conservative against Claude Mythos Preview: it also removes problems that either baseline model (Opus 4.6 or Claude Sonnet 4.5) may have memorized.
+
+Identifying memorization post hoc is inherently approximate. Therefore, we sweep the auditor’s decision threshold across its full range rather than commit to a single cutoff. Across the entire range of filter strictness, Claude Mythos Preview maintains a substantial lead over Claude Opus 4.6 and Claude Sonnet 4.6 on each benchmark.
+
+*[Figure 6.2.1.A] SWE-bench evaluation pass rate vs. memorization-filter threshold. The figures above show pass rate as a function of filter strictness for Claude Mythos Preview, Claude Opus 4.6, and Claude Sonnet 4.6 on SWE-bench Verified (n=500), Multilingual (n=297), and Pro (n=731). Each model is re-scored on the subset of problems whose auditor-assigned memorization probability according to any of the models is ≤ the x-axis value.
+
+Bars show the number of problems retained at each threshold. At threshold 1.0 (rightmost), all problems are retained and the curves match the headline scores in Table 6.3.A; moving left removes problems judged increasingly likely to be memorized.
+
+Across the entire threshold range, on all three benchmarks, Claude Mythos Preview maintains a substantial lead over both baselines. At our reference threshold of 0.7, a deliberately high-recall setting that removes 8-15% of each benchmark, Claude Mythos Preview’s margin over Opus 4.6 narrows by at most 3.5 percentage points.
+
+The instability at the far left is small-sample noise once fewer than ~30 problems survive the filter.
+
+As the memorization filter relaxes and more flagged problems are added back, Claude Mythos Preview’s pass rate remains roughly stable while Claude Opus 4.6’s and Claude Sonnet 4.6’s pass rates decline.
+
+This is consistent with Claude Mythos Preview having memorized some of the more difficult flagged problems, which the baseline models did not independently solve.*
+
+<details>
+<summary>View original visual page (PDF p.185)</summary>
+
+![Original PDF visual from page 185](/figures/p185.jpg)
+
+</details>
+
+Our detectors are imperfect, but this result is robust to the choice of threshold and consistent with Claude Mythos Preview’s gains on internal benchmarks not present in any training corpus.
+
+We conclude that memorization does not explain its SWE-bench improvements.
+
+## 6.2.2 CharXiv Reasoning
+
+CharXiv Reasoning is a benchmark we report for Claude Mythos Preview in Section 6.11.3.
+
+CharXiv draws its questions from pre-existing public material, for example from figures in arXiv papers, which appear widely in web-scale pretraining corpora and are inherently difficult to fully decontaminate.
+
+We use two complementary methods to detect contamination of CharXiv Reasoning.
+
+- We select evaluation items with distinctive answer text and grep the full pretraining mix for exact matches.
+- We separately search for evaluation images.
+
+Despite robust image-level filtering of evaluation images, we confirm that the majority of question-answer text pairs appear in the corpus.
+
+To estimate the impact of contamination, we construct held-out variants of a subset of the benchmark in which we manually perturb each question or image and compare original versus remix accuracy.
+
+For instance, we ask the model to identify one chart label instead of another, or to identify the second-lowest rather than the second-highest series such that the correct answer changes while difficulty is approximately preserved.
+
+*[Figure 6.2.2.A] CharXiv Reasoning (Subset) scores. We evaluate models on a subset of questions from the original CharXiv benchmark using both the original question-answer pairs and manually rewritten variants of approximately equivalent difficulty and ambiguity. Claude Mythos Preview was evaluated with adaptive thinking and max effort. Gemini 3.1 Pro Preview was evaluated with the default dynamic thinking level, “high”. GPT-5.4 Pro was evaluated with reasoning set to “high”.*
+
+<details>
+<summary>View original visual page (PDF p.186)</summary>
+
+![Original PDF visual from page 186](/figures/p186.jpg)
+
+</details>
+
+On a 100-item remix of CharXiv, Claude Mythos Preview, Gemini 3.1 Pro Preview, and GPT-5.4 Pro score higher on the remix than on the corresponding original subset.
+
+This suggests performance on the original benchmark attributable to memorization is limited. We conclude it is unlikely contamination meaningfully contributes to Claude Mythos Preview’s performance on CharXiv.
+
+## 6.2.3 MMMU-Pro
+
+MMMU-Pro is a benchmark we would normally report in this System Card, specifically in Section 6.11 below.
+
+Like CharXiv Reasoning, MMMU-Pro comprises material from widely disseminated public materials, for example university exams, textbooks, and quiz sites, that are difficult to fully decontaminate from training corpora.
+
+We identified a large fraction of MMMU-Pro images that appear in the training data, primarily via textbooks, homework-help sites, and document crawls, which repackage and distribute the underlying source content.
+
+Unlike CharXiv Reasoning, MMMU-Pro contains a limited number of questions for which variants of approximately equivalent difficulty can be readily created. MMMU-Pro contains a small number of charts and figures, but studying just this subset of problems would paint a biased picture.
+
+Given the difficulty of determining the impact of contamination, we choose to omit results for MMMU-Pro from this System Card.

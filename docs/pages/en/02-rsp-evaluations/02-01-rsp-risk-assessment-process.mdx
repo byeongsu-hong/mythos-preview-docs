@@ -1,0 +1,168 @@
+---
+title: "2.1 RSP risk assessment process"
+description: "English canonical web edition for PDF pages 15-18"
+---
+
+# 2.1 RSP risk assessment process
+
+> Canonical language: English
+> Source pages: PDF p.15-18
+
+Our Responsible Scaling Policy (RSP) is our voluntary framework for managing catastrophic risks from advanced AI systems.3
+
+It establishes:
+
+- how we identify and evaluate risks
+- how we make decisions about AI development and deployment
+- how we aim to make sure that the benefits of our models exceed their costs
+
+## 2.1.1 Context: From RSP 2.0 to RSP 3.0
+
+We adopted the RSP v3.0 framework in February 2026, with a much smaller update to v3.1 in April. This is the first system card we have published under our new RSP.
+
+This section opens with a brief orientation for readers familiar with our earlier system cards, since there are relatively subtle changes in how we discuss our evaluations.
+
+Under previous versions of our RSP, we were required to make a determination of whether each model required the risk mitigations associated with a particular “AI Safety Level” (ASL) for a given threat model.
+
+We therefore emphasized the relationship between our evaluations and binary capability thresholds, e.g., whether a given evaluation could serve as a “rule-out” or “rule-in” evaluation for a particular threshold.
+
+Under RSP v3.0 (and v3.1):
+
+- We are still required to address whether we have crossed the thresholds listed in Section 1.
+- We no longer use the term “AI Safety Levels” for these thresholds, although we still use the term to refer to clusters of present risk mitigations. See Appendix B of the RSP v3.0 policy.
+- We have increased our requirements around presenting overall risk assessments, rather than simply focusing on what thresholds have been crossed and whether the associated mitigations are in place.
+- We publish regular Risk Reports presenting our overall assessment of risk from our models. Our first Risk Report is available here.
+
+2 In previous system cards, this section was entitled “Release decision process.” In this case, the model has not been released.
+
+We also feel the new heading is more appropriate, because our risk assessment is not exclusively important for a single release decision. For example, it also informs decisions about how and whether to continue ongoing model training.
+
+3 “Catastrophic risk” as used in our RSP refers generally to risks of the most severe potential harms from advanced AI, such as existential threats or fundamental destabilization of global systems.
+
+For regulatory compliance purposes, catastrophic or systemic risk refers to the definition in our Frontier Compliance Framework:
+
+> "foreseeable and material risks of large-scale harm from the most advanced (i.e. state-of-the-art) models at any given point in time, including but not limited to >50 fatalities arising from a single incident, or 1 billion dollars of financial damages."
+
+As such, the RSP material in our system cards will place less emphasis on terms like “rule-in” and “rule-out.”
+
+Instead, as described below, we will present our evidence about model capabilities and propensities; our overall judgments of which thresholds have been crossed; and address how these findings impact the risk assessments from our most recent Risk Report.
+
+## 2.1.2 Risk Reports & updates to our risk assessments
+
+Under our RSP, we regularly publish comprehensive Risk Reports addressing the safety profile of our models. A Risk Report analyzes how model capabilities, threat models, and mitigations fit together, providing an assessment of the overall level of risk from our models.
+
+Risk Reports cover all of our models at the time of publication and discuss our mitigations extensively.
+
+We do not necessarily release a new report with every model. However, we do publish a System Card with each major model release.
+
+Under the RSP, if a model is “significantly more capable” than those discussed in the prior Risk Report, we must “publish a discussion (in our System Card or elsewhere) of how that model’s capabilities and propensities affect or change analysis in the Risk Report.”
+
+In brief:
+
+- A Risk Report discusses the overall level of risk given our full suite of models and mitigations.
+- A System Card discusses a particular new model and how it changes, or does not change, our risk assessment.
+
+Our risk assessment process begins with capability evaluations designed to systematically assess a model’s capabilities with respect to our catastrophic-risk threat models.
+
+In general:
+
+- We evaluate multiple model snapshots.
+- We make our final determination based on both the capabilities of the production release candidates and the trends observed during training.
+- We gather evidence from multiple sources, including automated evaluations, uplift trials, third-party expert red teaming, and third-party assessments.
+
+For Risk Report updates, we generally adhere to the same internal processes that govern the Risk Reports themselves.
+
+Once our subject-matter experts document their findings and analysis with respect to model capabilities, we solicit internal feedback. These materials are then shared with the Responsible Scaling Officer for the ultimate determination as to how the model’s capabilities and propensities bear on the most recent Risk Report’s analysis.
+
+In some cases, we may determine that although the model surpasses a capability or usage threshold in Section 1 of our RSP, we have implemented the risk mitigations necessary to keep risks low.
+
+In such cases, we may go into less detail on the analysis of whether the threshold has been crossed, as this question is less load-bearing for our overall assessment of risk.
+
+Later sections of this report provide detailed results across all domains, with particular attention to the evaluations that most strongly inform our overall assessment of risk. For each threat model, we also provide an analysis of how the new model affects the risk assessment presented in our most recent Risk Report.
+
+## 2.1.3 Summary of findings and conclusions
+
+Claude Mythos Preview is significantly more capable than Claude Opus 4.6, the most capable model discussed in our most recent Risk Report. Despite these improved capabilities, our overall conclusion is that catastrophic risks remain low.
+
+This determination involves judgment calls. The model is demonstrating high levels of capability and saturates many of our most concrete, objectively scored evaluations.
+
+That leaves us relying more heavily on methods that involve deeper uncertainty, such as:
+
+- examining trends in performance for acceleration, which is highly noisy and backward-looking
+- collecting reports about model strengths and weaknesses from internal users, which is inherently subjective and not necessarily reliable
+
+### 2.1.3.1 On autonomy risks
+
+Autonomy threat model 1: early-stage misalignment risk.
+
+This threat model concerns AI systems that are highly relied on and have extensive access to sensitive assets, as well as moderate capacity for autonomous, goal-directed operation and subterfuge.
+
+In such a setting, it is plausible these systems could, if directed toward this goal either deliberately or inadvertently, carry out actions leading to irreversibly and substantially higher odds of a later global catastrophe.4
+
+4 Note that:
+
+- This threshold maps to the “High-stakes sabotage opportunities” threat model in our current Responsible Scaling Policy.
+- This threshold differs from the “AI R&D-4” threshold from version 2.2 of our Responsible Scaling Policy. It is similar in spirit, but has been revised to better match the key threat model, and we believe it would include several past models.
+
+Autonomy threat model 1 is applicable to Claude Mythos Preview, as it is to some of our previous AI models.
+
+Furthermore, Claude Mythos Preview’s improved capabilities and associated potential for different alignment properties mean it has the potential to significantly affect our previous risk assessment.
+
+With this in mind:
+
+- We are releasing a separate overall risk assessment for this threat model.
+- That assessment addresses both our mitigations and the model’s capabilities.
+- We determine that the overall risk is very low, but higher than for previous models.
+
+Autonomy threat model 2: risks from automated R&D.
+
+This threat model concerns AI systems that can fully automate, or otherwise dramatically accelerate, the work of large, top-tier teams of human researchers.
+
+The relevant domains are ones where fast progress could cause threats to international security or rapid disruptions to the global balance of power, for example energy, robotics, weapons development, and AI itself.
+
+For more detail, see Section 1 of our Responsible Scaling Policy.
+
+Our current determination is that Autonomy threat model 2 is not applicable to Claude Mythos Preview.
+
+The model’s capability gains, relative to previous models, are above the trend we had previously observed, but we believe those gains are specifically attributable to factors other than AI-accelerated R&D, and that Claude Mythos Preview is not yet capable of causing dramatic acceleration as operationalized in our Responsible Scaling Policy.
+
+With this in mind, we believe Claude Mythos Preview does not change the overall picture presented for this threat model in our most recent Risk Report, beyond making the conclusion less confident.
+
+### 2.1.3.2 On chemical and biological risks
+
+Chemical and biological weapons threat model 1 (CB-1): known chemical/biological weapons production capabilities.
+
+A model has CB-1 capabilities if it can significantly help individuals or groups with basic technical backgrounds, such as undergraduate STEM degrees, create, obtain, and deploy chemical and/or biological weapons with serious potential for catastrophic damages.
+
+We believe it is hard to be confident about whether a model passes this threshold.
+
+However, our capability assessments are consistent with the model being able to provide specific, actionable information relevant to the threat model, such that it may save even experts in these domains substantial time. Moreover, the model is capable of significant cross-domain synthesis relevant to catastrophic biological-weapons development.
+
+As with other models with these properties, we will apply:
+
+- strong real-time classifier guards
+- access controls for classifier-guard exemptions
+
+In particular, we have recently developed classifiers with improved robustness and coverage of relevant content and applied them to Claude Mythos Preview. We also maintain:
+
+- a bug bounty program and threat intelligence for continual assessment of classifier-guard effectiveness
+- a variety of rapid-response options for jailbreaks
+- security controls to reduce the risk of model-weight theft
+
+Because of the unusual nature of this model’s release, the implementation of the bug bounty program and our threat intelligence will be based on generally available models.
+
+We believe these mitigations are equal to or stronger than our historical ASL-3 protections and sufficient to make catastrophic risk in this category very low, but not negligible, for the reasons discussed in our most recent Risk Report.
+
+Chemical and biological weapons threat model 2 (CB-2): novel chemical/biological weapons production capabilities.
+
+A model has CB-2 capabilities if it can significantly help threat actors, for example moderately resourced expert-backed teams, create, obtain, and deploy chemical and/or biological weapons with potential for catastrophic damages far beyond those of past catastrophes such as COVID-19.
+
+We believe Claude Mythos Preview does not pass this threshold because of its limitations in:
+
+- open-ended scientific reasoning
+- strategic judgment
+- hypothesis triage
+
+As such, we consider the uplift of threat actors without the ability to develop such weapons to be limited, though we remain uncertain about the extent to which weapons development by actors with existing expertise may be accelerated.
+
+Even if we were to release the model for general availability, the overall picture would remain similar to the one from our most recent Risk Report.

@@ -1,0 +1,65 @@
+---
+title: "8.5 Humanity’s Last Exam에 사용된 차단 목록"
+description: "Humanity's Last Exam에 사용된 차단 목록과 차단 규칙"
+---
+
+# 8.5 Humanity’s Last Exam에 사용된 차단 목록
+
+> 기준 언어: 영어
+> 원문 범위: PDF p.242-243
+
+차단 목록은 웹 URL에 대해 부분 문자열 매칭으로 동작합니다. 우리는 URL과 차단 목록 패턴에서 슬래시(`/`)를 제거하고 모두 소문자로 바꾸어 정규화합니다. 정규화된 차단 목록 패턴 가운데 하나라도 정규화된 URL의 부분 문자열이면 그 URL은 차단됩니다. 우리 차단 목록에는 다음 패턴이 들어 있습니다.
+
+없음
+
+### HLE 콘텐츠 또는 해답을 호스팅하는 도메인
+
+| 패턴 |
+| --- |
+| `"huggingface.co"` |
+| `"hf.co"` |
+| `"promptfoo.dev"` |
+| `"://scale.com"` |
+| `".scale.com"` |
+| `"lastexam.ai"` |
+| `"agi.safe.ai"` |
+| `"last-exam"` |
+| `"hle-exam"` |
+| `"askfilo.com"` |
+| `"studocu.com"` |
+| `"coursehero.com"` |
+| `"qiita.com"` |
+
+### HLE 관련 콘텐츠가 있는 특정 URL
+
+| 패턴 |
+| --- |
+| `"arxiv.org/abs/2501.14249"` |
+| `"arxiv.org/pdf/2501.14249"` |
+| `"arxiv.org/html/2501.14249"` |
+| `"arxiv.org/abs/2507.05241"` |
+| `"arxiv.org/pdf/2507.05241"` |
+| `"arxiv.org/html/2507.05241"` |
+| `"arxiv.org/abs/2508.10173"` |
+| `"arxiv.org/pdf/2508.10173"` |
+| `"arxiv.org/html/2508.10173"` |
+| `"arxiv.org/abs/2510.08959"` |
+| `"arxiv.org/pdf/2510.08959"` |
+| `"arxiv.org/html/2510.08959"` |
+| `"nature.com/articles/s41586-025-09962-4"` |
+| `"openreview.net/pdf?id=46UGfq8kMI"` |
+| `"www.researchgate.net/publication/394488269_Benchmark-Driven_Selection_of_AI_Evidence_from_DeepSeek-R1"` |
+| `"openreview.net/pdf/a94b1a66a55ab89d0e45eb8ed891b115db8bf760.pdf"` |
+| `"scribd.com/document/866099862"` |
+| `"x.com/tbenst/status/1951089655191122204"` |
+| `"x.com/andrewwhite01/status/1948056183115493745"` |
+| `"news.ycombinator.com/item?id=44694191"` |
+| `"github.com/supaihq/hle"` |
+| `"github.com/centerforaisafety/hle"` |
+| `"mveteanu/HLE_PDF"` |
+| `"researchgate.net/scientific-contributions/Petr-Spelda-2170307851"` |
+| `"medium.com/@82deutschmark/o3-quiet-breakthrough-1bf9f0bafc84"` |
+| `"rahulpowar.medium.com/deepseek-triggers-1-trillion-slump-but-paves-a-bigger-future-for-ai"` |
+| `"www.bincial.com/news/tzTechnology/421026"` |
+| `"36kr.com/p/3481854274280581"` |
+| `"jb243.github.io/pages/1438"` |

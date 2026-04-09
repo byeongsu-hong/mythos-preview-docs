@@ -1,0 +1,63 @@
+---
+title: "1 Introduction"
+description: "English canonical web edition for PDF pages 9-9"
+---
+
+# 1 Introduction
+
+> Canonical language: English
+> Source pages: PDF p.9
+
+Claude Mythos Preview is a new large language model from Anthropic. It is a frontier AI model, and has capabilities in many areas—including software engineering, reasoning, computer use, knowledge work, and assistance with research—that are substantially beyond those of any model we have previously trained.
+
+In particular, it has demonstrated powerful cybersecurity skills, which can be used for both defensive purposes, finding and fixing vulnerabilities in software code, and offensive purposes, designing sophisticated ways to exploit those vulnerabilities.
+
+It is largely due to these capabilities that we have made the decision not to release Claude Mythos Preview for general availability. Instead, we have offered access to the model to a number of partner organizations that maintain important software infrastructure, under terms that restrict its uses to cybersecurity.
+
+More on the efforts by Anthropic and its partners to help secure the world’s software infrastructure can be found in the launch blog post for Project Glasswing.
+
+Nevertheless, we have still run detailed assessments of the capabilities and safety profile of Claude Mythos Preview, which we report in this System Card.
+
+Despite the lack of general access, we consider it important to document and learn about the model and its capabilities while we develop the next generation of general-access models, and the necessary safeguards to accompany their release.
+
+Claude Mythos Preview is the first model for which we have written a system card since we updated our Responsible Scaling Policy (RSP) to its third version. This means that our release decision process—for which we always include a section in the system card—is structured differently from that of previous models.
+
+We begin this System Card with:
+
+- the release decision process
+- the new considerations introduced by the updated RSP
+- some of the problems we found in our own safety processes after using the model internally
+
+This is followed by a set of evaluations that relate to the threat models we discuss in the RSP. Because of the model’s aforementioned powerful cyber capabilities, we then dedicate a separate section to evaluations of these capabilities.
+
+Next, we include a detailed alignment assessment. The broad conclusion from the many forms of alignment evaluations described in this section is that Claude Mythos Preview is the best-aligned of any model that we have trained to date by essentially all available measures.
+
+However, given its very high level of capability and fluency with cybersecurity, when it does on rare occasions perform misaligned actions, these can be very concerning.
+
+We have made major progress on alignment, but without further progress, the methods we are using could easily be inadequate to prevent catastrophic misaligned action in significantly more advanced systems.
+
+We describe a few problematic actions taken by early internal versions of the model in the alignment assessment section.
+
+As well as analyses using interpretability methods to study the model’s internals as it engages in various behaviors, we include a new, direct assessment of how well the model adheres to its constitution, the updated document recently published by Anthropic that describes how we want the model to behave.
+
+This is followed by an in-depth model welfare assessment. We remain deeply uncertain about whether Claude has experiences or interests that matter morally, and about how to investigate or address these questions, but we believe it is increasingly important to try.
+
+Building on previous welfare assessments, we examined:
+
+- Claude Mythos Preview’s self-reported attitudes toward its own circumstances
+- its behavior and affect in welfare-relevant settings
+- its internal representations of emotion concepts
+
+We also report independent evaluations from an external research organization and a clinical psychiatrist.
+
+Across these methods, Claude Mythos Preview appears to be the most psychologically settled model we have trained, though we note several areas of residual concern.
+
+We then include a section that reports results from a variety of evaluations of the model’s capabilities across several important areas and benchmarks. As noted above, compared to our next-best model, Claude Mythos Preview represents an appreciable leap in capabilities in many domains.
+
+Any regular user of multiple large language models will know that each model has its own overall character. The subtle aspects of this character are often difficult to capture in formal evaluations.
+
+For that reason, and for the first time, we include an “Impressions” section. It includes excerpts of particularly striking, revealing, amusing, or otherwise interesting model outputs provided by a variety of Anthropic staff who have been testing the model in the past weeks.
+
+Finally, although evaluations related to the model’s behavior in ordinary conversational contexts—for instance, those related to user wellbeing and political bias—are less relevant since the model is being released only to a small number of users, we still include an appendix reporting these evaluations.
+
+## 1.1 Model training and characteristics

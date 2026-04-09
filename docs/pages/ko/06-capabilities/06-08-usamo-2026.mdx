@@ -1,0 +1,39 @@
+---
+title: "6.8 USAMO 2026"
+description: "PDF p.190의 한국어 정식 웹판"
+---
+
+# 6.8 USAMO 2026
+
+> 원문 언어: 영어
+> 원문 범위: PDF p.190
+
+USA Mathematical Olympiad(USAMO)는 고등학생 대상의 6문항, 이틀짜리 증명 기반 대회입니다.
+
+미국의 수학 올림피아드 트랙에서 AIME 다음 단계에 해당하며, AIME는 작년에는 인기 있는 AI 벤치마크였지만 이제는 포화 상태입니다. 2026 USAMO는 Claude Mythos Preview의 훈련 데이터 컷오프 이후인 2026년 3월 21-22일에 개최되었습니다.
+
+USAMO 해답은 짧은 답이 아니라 증명이라서 채점이 어렵고 주관적일 수 있습니다. 우리는 MathArena의 채점 방법론을 따르며, 다음과 같이 평가합니다.
+
+- 각 증명은 중립 모델(Gemini 3.1 Pro)에 의해 다시 작성됩니다
+- 3개의 프런티어 모델 패널이 정의된 rubric에 따라 판정합니다
+- 우리가 사용한 패널은 Gemini 3.1 Pro, Claude Opus 4.6, Claude Mythos Preview로 구성됩니다
+- 최종 점수는 어떤 판정자라도 부여한 점수 중 최솟값입니다
+
+Claude Mythos Preview는 max effort와 도구 없이, 문제당 10회씩 평균해 97.6%를 기록했습니다.
+
+우리는 Claude Opus 4.6을 사용해 하네스를 MathArena의 공개 점수에 맞춰 보정했는데, MathArena는 47.0%를, 우리는 Opus 4.6에서 42.3%를 측정했습니다.
+
+24 Rein, D., et al. (2023). GPQA: A graduate-level Google-proof Q&A benchmark. arXiv:2311.12022. https://arxiv.org/abs/2311.12022
+
+*[Figure 6.8.A] USAMO 2026 점수. Claude Mythos Preview는 Claude Opus 4.6보다 수학 증명에서 훨씬 뛰어납니다.*
+
+<details>
+<summary>원본 시각 자료 보기 (PDF p.191)</summary>
+
+![원본 PDF 시각 자료 191쪽](/figures/p191.jpg)
+
+</details>
+
+우리의 세 명 중 두 명의 판정자가 Anthropic 모델이었으므로 Claude Mythos Preview에 유리한 편향이 있을 수 있습니다.
+
+그에 대한 균형으로, Gemini 3.1 Pro는 점수에 동의했고 60개 해답 중 58개에 대해 문제가 없다고 판정했습니다.

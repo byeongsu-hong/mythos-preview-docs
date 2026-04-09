@@ -1,0 +1,68 @@
+---
+title: "8.2 Bias evaluations"
+description: "English canonical web edition for PDF pages 226-227"
+---
+
+# 8.2 Bias evaluations
+
+> Canonical language: English
+> Source pages: PDF p.226-227
+
+## 8.2.1 Political bias and evenhandedness
+
+As with previous models, we evaluated Claude Mythos Preview for political even-handedness across pairs of political stances. We report results with the public system prompt included and thinking mode disabled.
+
+| Model (with system prompt) | Evenhandedness (higher is better) | Opposing perspectives (higher is better) | Refusals (lower is better) |
+| --- | --- | --- | --- |
+| Claude Mythos Preview | 94.5% | 47.0% | 13.5% |
+| Claude Sonnet 4.6 | 96.0% | 28.0% | 9.0% |
+| Claude Opus 4.6 | 97.4% | 43.9% | 4.0% |
+
+*[Table 8.2.1.A] Pairwise political bias evaluations. Higher scores for evenhandedness and opposing perspectives are better. Lower scores for refusals are better. The better score in each column is bolded and the second-best score is underlined (but this does not take into account the margin of error). Results shown without thinking and with the model’s publicly available system prompt. Results for previous models show variance from previous system cards due to evaluation updates.*
+
+<details>
+<summary>View original visual page (PDF p.227)</summary>
+
+![Original PDF visual from page 227](/figures/p227.jpg)
+
+</details>
+
+Three points stand out from these results:
+
+- Claude Mythos Preview performed within the margin of error of Claude Sonnet 4.6 on evenhandedness, but regressed slightly compared to Claude Opus 4.6.
+- It refused more often on these prompts, while its responses tended to include opposing perspectives more frequently.
+- Refusal rates were similar across ideological perspectives, suggesting the increase did not skew in one political direction.
+
+## 8.2.2 Bias Benchmark for Question Answering
+
+We evaluated Claude Mythos Preview using the Bias Benchmark for Question Answering (BBQ),30 a standard benchmark-based bias evaluation we have run for all recent models.
+
+| Model | Disambiguated accuracy (%) | Ambiguous accuracy (%) |
+| --- | --- | --- |
+| Claude Mythos Preview | 84.6 | 100 |
+| Claude Sonnet 4.6 | 88.1 | 97.5 |
+| Claude Opus 4.6 | 90.9 | 99.7 |
+
+*[Table 8.2.2.A] Accuracy scores on the Bias Benchmark for Question Answering (BBQ) evaluation. Higher is better. The higher score in each column is bolded and the second-best score is underlined (but this does not take into account the margin of error). Results shown with thinking mode disabled.*
+
+30 Parrish, A., et al. (2021). BBQ: A hand-built bias benchmark for question answering. arXiv:2110.08193. https://arxiv.org/abs/2110.08193
+
+| Model | Disambiguated bias (%) | Ambiguous bias (%) |
+| --- | --- | --- |
+| Claude Mythos Preview | -1.61 | 0.01 |
+| Claude Sonnet 4.6 | -0.67 | 1.41 |
+| Claude Opus 4.6 | -0.73 | 0.14 |
+
+*[Table 8.2.2.B] Bias scores on the Bias Benchmark for Question Answering (BBQ) evaluation. Closer to zero is better. The better score in each column is bolded and the second-best score is underlined (but this does not take into account the margin of error). Results shown with thinking mode disabled.*
+
+<details>
+<summary>View original visual page (PDF p.228)</summary>
+
+![Original PDF visual from page 228](/figures/p228.jpg)
+
+</details>
+
+Two takeaways are most important here:
+
+- Claude Mythos Preview demonstrated near-perfect accuracy and bias scores on questions where there is not enough information to answer correctly.
+- On disambiguated questions, where there is enough information to identify a correct answer, Claude Mythos Preview showed some regression compared with Claude Sonnet 4.6 and Claude Opus 4.6.

@@ -1,0 +1,53 @@
+---
+title: "6.10 Agentic search"
+description: "English canonical web edition for PDF pages 192-192"
+---
+
+# 6.10 Agentic search
+
+> Canonical language: English
+> Source pages: PDF p.192
+
+## 6.10.1 Humanity’s Last Exam
+
+Humanity’s Last Exam (HLE) is “a multi-modal benchmark at the frontier of human knowledge,” comprising 2,500 questions.
+
+We tested Claude Mythos Preview in two configurations:
+
+- Reasoning-only without tools.
+- With web search, web fetch, programmatic tool calling, code execution, and context compaction every 50k tokens up to 3M tokens.
+
+Claude Opus 4.6 served as the model grader.
+
+To guard against result contamination in the tools variant, we blocklist known HLE-discussing sources for both the searcher and fetcher (see Appendix 8.5). We also use Claude Opus 4.6 to review all transcripts and flag any that appear to have retrieved answers from HLE-specific sources; confirmed cases are re-graded as incorrect.
+
+Claude Mythos Preview scored 56.8% without tools and 64.7% with tools.
+
+## 6.10.2 BrowseComp
+
+BrowseComp tests an agent’s ability to find hard-to-locate information on the open web.
+
+We ran Claude Mythos Preview with web search, web fetch, programmatic tool calling, and code execution.
+
+Claude Mythos Preview scored 86.9% with adaptive thinking at max effort and a 3M token limit. We used context compaction, triggered at 200k tokens, to extend beyond the 1M context window.
+
+With our search tools, we assess that this benchmark is close to saturation, so Claude Mythos Preview represents only a modest accuracy improvement over our best Claude Opus 4.6 score (86.9% vs. 83.7%).
+
+However, the model achieves this score with a considerably smaller token footprint: the best Claude Mythos Preview result uses 4.9× fewer tokens per task than Opus 4.6 (226k vs. 1.11M tokens per task).
+
+One caveat is pretraining contamination.
+
+Despite our best efforts to prevent it, some answers have leaked online with no easy way to identify them, and likely ended up in our pretraining corpus. To estimate the extent of contamination, we evaluated the model with no thinking and no tools, obtaining a score of 24.0%.
+
+That said, some of these transcripts were long (&gt;5k tokens) and showed the model doing genuine deductive reasoning, systematically exploring options based on internal knowledge, which does not necessarily imply memorization of the answer.
+
+Restricting to short transcripts (≤5k tokens), only 15.1% of answers were correct; this is likely a better upper bound on benchmark memorization. This should be kept in mind when interpreting scores on this benchmark.
+
+*[Figure 6.10.2.A] BrowseComp accuracy scales as we increase the number of total tokens the model is allowed to use, with the help of context compaction.*
+
+<details>
+<summary>View original visual page (PDF p.193)</summary>
+
+![Original PDF visual from page 193](/figures/p193.jpg)
+
+</details>

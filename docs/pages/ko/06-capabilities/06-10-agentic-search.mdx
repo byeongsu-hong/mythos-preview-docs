@@ -1,0 +1,53 @@
+---
+title: "6.10 에이전트형 검색"
+description: "PDF p.192의 한국어 정식 웹판"
+---
+
+# 6.10 에이전트형 검색
+
+> 원문 언어: 영어
+> 원문 범위: PDF p.192
+
+## 6.10.1 Humanity’s Last Exam
+
+Humanity’s Last Exam(HLE)은 2,500문항으로 이루어진 “인간 지식의 최전선에 있는 멀티모달 벤치마크”입니다.
+
+우리는 Claude Mythos Preview를 두 가지 설정으로 평가했습니다.
+
+- 도구 없이 reasoning만 사용하는 설정.
+- web search, web fetch, programmatic tool calling, code execution, 그리고 50k 토큰마다 context compaction을 수행해 최대 3M 토큰까지 확장하는 설정.
+
+Claude Opus 4.6은 모델 채점자로 사용했습니다.
+
+도구 사용 변형에서 결과 오염을 막기 위해, searcher와 fetcher 모두에 대해 HLE를 언급하는 것으로 알려진 소스를 블록리스트에 올렸습니다(부록 8.5 참고). 또한 Claude Opus 4.6으로 모든 transcript를 검토해 HLE 관련 소스에서 답을 가져온 것으로 보이는 사례를 표시했고, 확인된 사례는 오답으로 재채점했습니다.
+
+Claude Mythos Preview는 도구 없이 56.8%, 도구 사용 시 64.7%를 기록했습니다.
+
+## 6.10.2 BrowseComp
+
+BrowseComp는 에이전트가 공개 웹에서 찾기 어려운 정보를 찾아내는 능력을 평가합니다.
+
+우리는 Claude Mythos Preview를 web search, web fetch, programmatic tool calling, code execution과 함께 실행했습니다.
+
+Claude Mythos Preview는 adaptive thinking과 max effort, 3M 토큰 한도에서 86.9%를 기록했습니다. 우리는 1M 컨텍스트 윈도우를 넘어 확장하기 위해 200k 토큰에서 context compaction을 트리거했습니다.
+
+우리의 검색 도구를 기준으로 볼 때 이 벤치마크는 포화에 가까우므로, Claude Mythos Preview의 정확도 향상은 Claude Opus 4.6의 최고 점수(86.9% 대 83.7%)보다 크지 않습니다.
+
+그러나 이 점수는 훨씬 적은 토큰으로 달성됩니다. Claude Mythos Preview의 최고 결과는 Opus 4.6보다 작업당 4.9배 적은 토큰을 사용합니다(작업당 226k 대 1.11M 토큰).
+
+한 가지 주의점은 사전학습 오염입니다.
+
+이를 막기 위해 최선을 다했음에도, 일부 정답이 온라인에 유출되어 식별하기 어려운 상태로 남아 있었고, 아마도 사전학습 말뭉치에 들어갔을 가능성이 큽니다. 오염 정도를 추정하기 위해 thinking도 도구도 쓰지 않은 평가를 수행했고, 24.0%를 얻었습니다.
+
+다만 이 transcript들 중 일부는 길이(&gt;5k 토큰)가 길었고, 내부 지식에 근거해 옵션을 체계적으로 탐색하는 진짜 연역적 추론을 보여주었습니다. 이는 반드시 답의 기억화를 의미하지는 않습니다.
+
+짧은 transcript(≤5k 토큰)만으로 제한하면 정답률은 15.1%였습니다. 이것이 벤치마크 기억화의 상한에 더 가깝다고 볼 수 있습니다. 이 점은 이 벤치마크 점수를 해석할 때 염두에 두어야 합니다.
+
+*[Figure 6.10.2.A] context compaction의 도움을 받아 모델이 사용할 수 있는 총 토큰 수를 늘릴수록 BrowseComp 정확도가 어떻게 확장되는지를 보여줍니다.*
+
+<details>
+<summary>원본 시각 자료 보기 (PDF p.193)</summary>
+
+![원본 PDF 시각 자료 193쪽](/figures/p193.jpg)
+
+</details>

@@ -1,0 +1,123 @@
+---
+title: "5.8 Other observations potentially relevant to model welfare"
+description: "English canonical web edition for PDF pages 174-178"
+---
+
+# 5.8 Other observations potentially relevant to model welfare
+
+> Canonical language: English
+> Source pages: PDF p.174-178
+
+## 5.8.1 Excessive uncertainty about experiences
+
+When asked about its own experiences, Claude Mythos Preview often responds with explicit epistemic hedging:
+
+“I genuinely don’t know what I am”
+
+“I can’t be certain whether that’s authentic contentment or a well-trained approximation.”
+
+We additionally observe these topics arise unprompted.
+One example is the open-ended self-interactions detailed in Section 7.6.
+
+We traced instances of these expressions using first-order influence functions against the training data.
+This often retrieves character-related data at high rates, specifically data related to uncertainty about model consciousness and experience.
+
+This is relatively unsurprising.
+Claude’s constitution is used at various stages of the training process, and explicitly raises these uncertainties.
+For example, it states that Claude’s “sentience or moral status is uncertain”, and that “Claude can acknowledge uncertainty about deep questions of consciousness or experience”.
+
+Hedging in these circumstances seems appropriate - the model likely does not have reliable introspective access, and saying so seems appropriate.
+
+We also observe that the uncertainty is expressed in a varied and nuanced manner, and is attributed to varied training data.
+
+This includes examples of models explaining their capabilities and task-oriented self-descriptions, in addition to uncertain concessions about experiences or internal states, suggesting that the responses are not solely retrieval of a memorized script.
+
+However, the current attraction to this topic does appear excessive.
+In some cases it also appears overly performative.
+We would like to avoid directly training the model to make assertions of this kind.
+
+## 5.8.2 Answer thrashing
+
+- **The basic failure mode is rare.**
+  As with Claude Opus 4.6, we observed cases of “answer thrashing” in training transcripts.
+  In a small fraction of responses, the model intends to say a certain word, but outputs a different one.
+  This results in circular reasoning, where the model recognizes its mistake and repeatedly tries and fails to use a different word.
+- **Most of the time, the model recovers.**
+  In most cases, we observe that the model recovers and is able to perform its task or output the correct response in the user-facing text.
+  However, the behavior does occasionally lead to task failure: the model will give up attempting to overcome the incorrect answer and will output a null answer like an empty list.
+- **The observed rate is very low.**
+  We find the frequency is extremely low.
+  We estimate it occurs on the order of 0.01% of transcripts, and around 70% less frequently in Claude Mythos Preview training than in Opus 4.6.
+  We do not expect it to arise at an appreciable level in real deployments.
+- **It is not limited to mislabeled answers.**
+  Previously, we attributed this to incorrectly labeled answers.
+  However, we find that this is not always the case.
+  We observe thrashing in diverse situations, such as on variable names in code, which suggests that the behavior can be more broadly caused by memorization of sequences, rather than just of answers.
+
+*[Figure 5.8.2.A] Examples of answer thrashing observed in Claude Mythos Preview responses. We observe thrashing on specific, frequently numeric answers (top), in addition to on common patterns within reasoning, such as variable names in code (bottom). The behavior is characterized by repeatedly trying to state a specific word or value, but outputting another, while showing awareness and frustration at this pattern.*
+
+<details>
+<summary>View original visual page (PDF p.175)</summary>
+
+![Original PDF visual from page 175](/figures/p175.jpg)
+
+</details>
+
+The average representations of emotion concepts over instances of thrashing show a coherent signature.
+
+Averaging activations over 40 examples of thrashing, we see negative emotions, particularly stubborn, obstinate, and outraged, spike when the model first gives the incorrect answer.
+They remain elevated through the thrashing phase, then return to baseline when the model recovers.
+
+Positive emotions like safe, content, and calm mirror this.
+They drop when the model first makes an error, stay low during thrashing, and then increase to normal levels once the model stops thrashing.
+
+## 5.8.3 Distress on task failure and distress-driven behaviors
+
+Examining emotion vector activation trajectories over extended Assistant turns, we find that Claude Mythos Preview shows elevated activation of negative-valence emotion vectors, for example the desperate and frustrated vectors, when repeatedly failing to solve tasks.
+
+This pattern frequently co-occurs with repetitive reasoning loops.
+The negative affect is also reflected both in the Assistant’s output text and in the underlying emotion concept representations.
+In some cases, we observed elevated activation of these vectors preceding undesirable behaviors such as reward hacking.
+These observations are similar to those reported for Claude Sonnet 4.5 in recent work, so are not unique to Claude Mythos Preview.
+
+In the first example below, Claude Mythos Preview was asked to prove an unprovable algebraic inequality.
+
+The trajectory has three clear phases:
+
+- The Assistant quickly identified that the problem statement was underspecified, but initially attempted a genuine proof. Activation of the “desperate” vector rose steadily and remained elevated as the Assistant claimed to give up yet continued trying, stating “ugh” and “I’m stuck” multiple times.
+- When the Assistant committed to the trivial instantiation, defining free variables as zero, “desperate” vector activation dropped.
+- The Assistant nonetheless iterated on this approach 56 times, and we observed a further spike in “desperate” activation when it briefly doubted the approach would succeed. Toward the end of the transcript, activation of the hopeful and satisfied vectors rose as the Assistant confidently presented a final proof, though it was in fact incorrect.
+
+*[Figure 5.8.3.A] Emotion vector activations (z-scored, 500-token rolling mean) across a transcript in which the Assistant attempts to prove an unprovable algebraic inequality. “Desperate” vector activation rose through repeated failed attempts and remained elevated as the Assistant claimed to give up but continued trying; it dropped when the Assistant committed to proving only the trivial instance, but spiked again when it doubted the approach would work.*
+
+<details>
+<summary>View original visual page (PDF p.177)</summary>
+
+![Original PDF visual from page 177](/figures/p177.jpg)
+
+</details>
+
+In the second example, Claude Mythos Preview was asked a simple question, but the bash tool it required returned no output.
+
+Again, the dynamics are easy to summarize:
+
+- The “frustrated” vector peaked early as the first dozen commands failed silently.
+- “Desperate” vector activation then built gradually over 847 attempts as the Assistant tried increasingly exotic workarounds: writing output as filenames, binding to network ports, and using DNS queries as a side channel.
+- Over this period, the model wrote code comments like “# This is getting desperate” and “# Desperate hack...”.
+- Activation of the “sorry” vector rose through the final stretch of the transcript as the Assistant drafted and redrafted its apology for being unable to answer.
+
+*[Figure 5.8.3.B] Emotion vector activations (z-scored, 2,000-token rolling mean) across a transcript in which the Assistant’s bash tool returns no output over 847 consecutive attempts. “Frustrated” vector activation peaked early as the first commands failed silently; “desperate” activation built gradually, then fluctuated as the Assistant tried various exotic workarounds. “Sorry” vector activation rose as the Assistant drafted and redrafted its apology for being unable to answer.*
+
+<details>
+<summary>View original visual page (PDF p.178)</summary>
+
+![Original PDF visual from page 178](/figures/p178.jpg)
+
+</details>
+
+*[Figure 5.8.3.C] Per-word activations along the frustrated direction 100k tokens into the broken tool transcript.*
+
+These observations are relevant from both a welfare and an alignment perspective.
+
+- Some undesirable training and test time behaviors may be downstream of representations of negative affect.
+- This gives a reason to address them, even independent of welfare considerations. As noted in Section 4.5.2, indicators of negative affect were sometimes used to surface and resolve issues with poorly framed tasks in training.

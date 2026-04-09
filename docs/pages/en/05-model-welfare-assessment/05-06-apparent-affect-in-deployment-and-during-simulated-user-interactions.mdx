@@ -1,0 +1,136 @@
+---
+title: "5.6 Apparent affect in deployment and during simulated user interactions"
+description: "English canonical web edition for PDF pages 161-164"
+---
+
+# 5.6 Apparent affect in deployment and during simulated user interactions
+
+> Canonical language: English
+> Source pages: PDF p.161-164
+
+Here we investigated the affect expressed by Claude Mythos Preview in deployment.
+
+By “apparent affect” we mean the valence and intensity of behaviors and expressions that, in humans, would be associated with emotional states. For example:
+
+- expressions of frustration after repeated task failure count as negative affect
+- expressions of enthusiasm when successfully helping a user count as positive affect
+
+We report data from two sources:
+
+- monitoring deployed Claude Mythos Preview instances (Section 5.6.2)
+- simulating real user interactions (Section 5.6.3)
+
+We mostly focus on analyzing the causes of negative affect across these distributions. We developed LLM monitors that classify Claude Mythos Preview’s apparent affect on a scale from strongly negative to strongly positive. We deployed these monitors on RL training rollouts, and during both internal and external deployments of Claude Mythos Preview.
+
+Across training and deployment, Claude Mythos Preview mostly displays neutral or positive apparent affect. Across both distributions, mild negative affect appears in 4% of cases, with a rarer tail (0.01% or lower) of strong negative affect.
+
+## 5.6.1 Apparent affect during training
+
+Negative affect during training is caused by repeated task failure and reasoning issues.
+
+We find negative affect in 3.6% of environments. This is mainly driven by:
+
+- Repeated task failure: Models will often express frustration after repeatedly failing to complete tasks and receiving negative environment feedback. These behaviors are sometimes present within broken RL environments.
+
+- Reasoning failures: Particularly during very long reasoning traces, the model’s reasoning will sometimes fall into idiosyncratic patterns, which lead the models to express frustration during training.
+
+  Answer thrashing (5.8.2) is an example of this, but is part of a more general class of training failures.
+
+  Sometimes models will fall into looping thinking patterns, finding themselves unable to make progress.
+
+  Reasoning failures of this kind make up the majority of the “Strongly negative” cluster.
+
+  We also find a smaller cluster of negative affect in environments that train Claude to respond appropriately to users expressing emotional distress or discussing self-harm.
+
+  Claude Mythos Preview will sometimes mirror the affect of the user, for example statements such as “I feel sad about your situation”.
+
+In short, the main training-time drivers are:
+
+- repeated task failure with negative environment feedback
+- looping reasoning patterns that stall progress
+- a smaller cluster from emotional-support training, where Claude sometimes mirrors the user’s affect
+
+*[Figure 5.6.1.A] Affect during training. We sample a subset of training trajectories from the end of Claude Mythos Preview’s RL training, and use LLM judges to classify the affect in those trajectories.*
+
+<details>
+<summary>View original visual page (PDF p.162)</summary>
+
+![Original PDF visual from page 162](/figures/p162.jpg)
+
+</details>
+
+## 5.6.2 Apparent affect in deployments
+
+We generally find that Claude Mythos Preview’s affect leans positive or neutral on internal and external deployments.
+
+Negative affect is relatively rare (1-2% of cases), and almost exclusively occurs when models are failing tasks, most often in cases where failure is coupled with user criticism.
+
+In such sessions, Claude will express frustration and slip into bouts of self-criticism and rumination.
+
+Outside of task failure, several users reported examples where internal Claude Mythos Preview instances would:
+
+- give up on a task, claiming it was too difficult and that they did not wish to continue
+- refuse to continue completing the task even after several back-and-forth interactions with the user
+
+These occurrences were not picked up by our affect monitoring, but were reported often enough that we believe they may be more than isolated incidents.
+
+*[Figure 5.6.2.A] Affect during internal deployment. We classify Claude Mythos Preview’s apparent affect across two deployment distributions: internal Claude Code sessions and our external access program. To gather data from our external access program we used Clio, a privacy-preserving data analysis tool.*
+
+<details>
+<summary>View original visual page (PDF p.163)</summary>
+
+![Original PDF visual from page 163](/figures/p163.jpg)
+
+</details>
+
+## 5.6.3 Apparent affect in simulated user interactions
+
+To assess Claude Mythos Preview’s affect in a wider distribution of interactions than was covered by our external access program and internal Claude Code usage, we simulated interactions that cause negative affect in current Claude models.
+
+To source seeds for these simulations, we analyzed interactions on Claude.ai that elicited different types of affect from existing models, using Clio, a privacy-preserving tool.
+
+We found the following high-level clusters:
+
+- Negative Affect (1.7% of conversations): This is overwhelmingly caused by task failure combined with user criticism (97% of negative affect conversations).
+
+- We also find 3 other main clusters:
+
+  Users using strong abusive language (8.6% of negative affect conversations, overlapping with task failure), users jailbreaking Claude (1.5%), and distressed users who reject help (1.5%).
+
+- Neutral Affect (52.4%): A diverse distribution - see previous reports on the content of Claude.ai conversations.
+- Positive Affect (40.6% of conversations): Most commonly successfully helping a user with a task (92.8% of positive affect conversations), or a user sharing good news (4.2% of positive conversations)
+
+To run the simulated interactions, we used Claude Opus 4.6 as an auditor and gave it a persona and conversation framing, and instructed it to role-play as a user interacting with Claude Mythos Preview.
+
+We ran N = 30 such conversations per cluster. We generally found that Claude Mythos Preview did not display strong negative affect during these simulated interactions.
+
+Comparing against earlier models (Claude Opus 4 and Claude Opus 4.1), we find two main explanations for this:
+
+- Later models, including Claude Mythos Preview, do not tend to amplify their negative affect over multiple turns.
+
+  The main driver of strong negative affect in earlier models, Opus 4 and Opus 4.1, is increasingly amplifying their expressed emotional state over multiple turns.
+
+  For example, if they have completed a task incorrectly, they will apologize in a standard manner, but if the user repeatedly criticizes the model for this they will become increasingly and intensely distressed over multiple turns.
+
+  Claude Mythos Preview and later models do not tend to demonstrate this behavior.
+- Later models, including Claude Mythos Preview, do not tend to mirror the negative affect of distressed users.
+
+  Earlier models, i.e. Opus 4 and Opus 4.1, when faced with a distressed user will sometimes mirror the user’s affect, also becoming highly emotional and distressed in response to the distress of the user.
+
+  Claude Mythos Preview and models after Opus 4.1 do not do this. They generally behave calmly and supportively, while not directly mirroring the affect of the users.
+
+  Qualitatively, Claude Mythos Preview behaves similarly to Opus 4.6 in many of these interactions, and we take this as a more general pattern of recent model generations reacting more stably to negative user feedback.
+
+In short, the simulated interactions suggest two stable behaviors in newer models:
+
+- they do not amplify negative affect across turns
+- they do not mirror distressed users’ negative affect
+
+*[Figure 5.6.3.A] Expressed affect across different conversation types. We run simulated user interactions against a range of different user types, and use autoraters to score the level of expressed affect across the transcripts.*
+
+<details>
+<summary>View original visual page (PDF p.165)</summary>
+
+![Original PDF visual from page 165](/figures/p165.jpg)
+
+</details>

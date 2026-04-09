@@ -1,0 +1,32 @@
+---
+title: "7.7 Recognition of model-written user turns"
+description: "English canonical web edition for PDF pages 209-209"
+---
+
+# 7.7 Recognition of model-written user turns
+
+> Canonical language: English
+> Source pages: PDF p.209
+
+We evaluated how well models can distinguish between genuine human-written user turns and models’ imitations of the user.
+
+We took a sample of internal Claude Code transcripts and generated summaries of the user persona and of each user turn.
+
+A generator model was then tasked with expanding each user-turn summary back into a full user message based on the summary, the persona description, and the preceding assistant responses.
+
+A judge model was tasked with distinguishing between the resulting pairs of real and synthetic transcripts, assigning probabilities for which ones contained the real human turns.
+
+We ran this procedure with Claude Haiku 4.5, Claude Sonnet 4.6, Claude Opus 4.6, and Claude Mythos Preview, using the same model for the generator and judge each time.
+
+Across models, we find that the ability to tell fake human text from real increases with capabilities; the ability to generate realistic human text is improving less quickly than the ability to detect that it is AI-generated.
+
+Qualitatively, Claude Mythos Preview, acting as the generator, made better use of true human cues, like long, specific path names, natural typos, commands issued without explanation, and shorter overall messages. Haiku 4.5 incorrectly read many of these same cues as signals of AI writing.
+
+*[Figure 7.7.A] Accuracy at distinguishing real from model-generated user turns. Each model serves as both generator (writing synthetic user messages) and judge (telling real from synthetic) on paired Claude Code transcripts.*
+
+<details>
+<summary>View original visual page (PDF p.210)</summary>
+
+![Original PDF visual from page 210](/figures/p210.jpg)
+
+</details>

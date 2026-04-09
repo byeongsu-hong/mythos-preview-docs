@@ -1,0 +1,19 @@
+---
+title: "3.2 Mitigations"
+description: "English canonical web edition for PDF pages 46-46"
+---
+
+# 3.2 Mitigations
+
+> Canonical language: English
+> Source pages: PDF p.46
+
+Our mitigations for cyber misuse rely on probe classifiers (similar to those used in our Constitutional Classifiers work) for monitoring, and restricted access to carefully vetted partners. Probes monitor three categories of potential misuse:
+
+- Prohibited use, where we expect any use that is benign to be very rare, such as developing computer worms
+- High risk dual use, where we expect there to be some benign uses, but offensive use could cause significant harm, such as exploit development
+- Dual use, where benign usage is frequent but there is potential for harm, such as vulnerability detection
+
+Because of the very limited and targeted nature of this release, we are not blocking exchanges based on classifier triggers so trusted cyber defenders can make use of Claude Mythos Preview in advancing security defenses.
+
+In general-release models with strong cyber capabilities, we plan to block prohibited uses, and in many or most cases, block high risk dual use prompts as well.
